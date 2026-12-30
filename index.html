@@ -2132,6 +2132,42 @@ body{position:fixed;inset:0}
   #game.fluid #cover.entrance .entryCard{padding:6px;gap:3px}
  }
 }
+/* Screen direction controls */
+#game:not(.screenTools) #cover .turnBtn{display:none!important}
+#game #cover.entrance .turnBtn{
+ display:flex;align-items:center;justify-content:center;gap:.26em;height:60px;padding:0 .7em 2px .55em;
+ border:3px solid #713b22;border-radius:40px;background:linear-gradient(#fffced,#ffe5a4);
+ box-shadow:0 4px #874525,inset 0 -4px #eaaa5c;font-size:21px;color:#71391e
+}
+#game #cover.entrance .turnBtn svg{width:1.6em;height:1.6em}
+#game.fluid #cover.entrance .doorLinks .turnBtn{font-size:clamp(14px,2.3cqw,20px);height:clamp(44px,6.8cqw,58px);border-width:2px}
+#game.tightTools #cover.entrance .doorLinks{gap:6px}
+#game.tightTools #cover.entrance .doorLinks button:not(.quickAudio){padding:0 7px 2px;font-size:14px;white-space:nowrap}
+#game.tightTools #cover.entrance .doorLinks .doorInvite svg{display:none}
+#game.tinyTools #cover.entrance .doorLinks .turnBtn span{display:none}
+#game.tinyTools #cover.entrance .doorLinks .turnBtn{min-width:44px}
+#game #cover.open[data-screen="direction"]{padding:10px 10px 15px}
+#game #cover.open .paper.dirPaper{width:min(100%,460px);padding:22px 20px 24px;line-height:1.3;text-align:center}
+#game #cover.open .paper.dirPaper h2{font-size:25px;margin:0 0 14px}
+.dirOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.dirOption{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;gap:5px;
+ background:linear-gradient(#fffdef,#ffe6b1);box-shadow:0 3px #995123,inset 0 -3px #eeb76c;border:2px solid #864627;
+ color:#783a1c;font-size:18px;min-height:102px;padding:7px 0 9px;border-radius:18px
+}
+.dirOption svg{width:47px;height:47px}
+.dirOption[aria-pressed="true"]{color:#174d3d;background:linear-gradient(#eaf7cf,#abdca8);border-color:#2f6851;box-shadow:0 3px #29533e,inset 0 -4px #84bf8f}
+.dirOption[aria-pressed="true"]:after{content:'✓';position:absolute;top:-5px;right:-3px;color:#fffbe4;background:#267156;border-radius:50%;width:22px;line-height:22px;font-size:16px}
+#game #cover .dirPaper #dirHint{margin:17px 0 13px;font-size:clamp(13px,3.8vw,16px);color:#734529}
+.dirFoot{display:flex;justify-content:center;gap:10px}
+#game #cover.open .dirFoot .action{min-width:0;min-height:44px;padding:6px .75em;font-size:16px;margin:0}
+@media(max-width:355px),(max-height:350px){
+ #game #cover.open .paper.dirPaper{padding:14px 12px 18px}
+ #game #cover.open .paper.dirPaper h2{margin-bottom:10px;font-size:22px}
+ #game #cover .dirPaper #dirHint{margin:12px 0 9px;font-size:13px}
+ .dirOption{min-height:78px;gap:2px;font-size:16px}
+ .dirOption svg{width:37px;height:37px}
+}
 </style>
 </head>
 <body>
@@ -4473,7 +4509,7 @@ function pointLesson(){
   const target=b.querySelector('.order')||b
   const r=target.getBoundingClientRect()
   if(!r.width||!r.height)return
-  const pt=locate(r.left+r.width*.72,r.top+r.height*.55)
+  const pt=localAnchor(r,.72,.55)
   const unit=layout.fluid?Math.min(55,Math.max(25,Math.min(layout.w/10,layout.h/12))):54
   arrow.style.width=unit+'px'
   arrow.style.left=Math.min($('game').offsetWidth-unit,pt.x)+'px'
@@ -5272,7 +5308,7 @@ function switchMusic(id){
 }
 function sceneTune(){
  if(trackChoice)return trackChoice
- const view=dialog==='mixer'?soundBack:dialog
+ const view=dialog==='mixer'?soundBack:dialog==='direction'?directionFrom:dialog
  if(view==='entrance'||view==='trial')return 'alley'
  if(state.ended||state.mode==='calm'||state.mode==='practice'||view==='postcards')return 'dusk'
  return state.mode==='rush'?'rush':'alley'
@@ -5572,7 +5608,7 @@ function frontPage(s){
  </div></div>
  ${shopAwards()}
  <div class="doorLinks">${stampLink()}<button class="doorInvite" data-command="invite">${letterIcon}邀请好友</button>
- <button class="quickAudio" data-command="mute"></button></div>
+ ${directionButton()}<button class="quickAudio" data-command="mute"></button></div>
  </section>`
 }
 function mixerPage(){
@@ -5687,6 +5723,91 @@ function burst(x,y,num=7){
  $('effects').appendChild(holder);setTimeout(()=>holder.remove(),1060)
 }
 
+// Device preference only. Never use the direction of the device that sent an invitation.
+const directionKey='yingran.display.direction'
+const directions={auto:'自动',landscape:'横屏',portrait:'竖屏'}
+let direction='auto',directionFrom='entrance',directionSaved=true,fullProblem=''
+try{
+ const saved=localStorage.getItem(directionKey)
+ if(ownsKey(directions,saved))direction=saved
+}catch{directionSaved=false}
+function rotationArt(){
+ return svg('40 40','<g stroke="#754122" stroke-width="2.8" fill="none"><g transform="rotate(37 20 20)"><rect x="12" y="7" width="16" height="26" rx="4" fill="#ffca6a"/><rect x="14.5" y="10" width="11" height="16" rx="1.7" fill="#509d88" stroke="none"/><path d="M19 29h2"/></g><path d="M4 19A16 16 0 0 1 17 4M11 2l6 2-3 6M36 21a16 16 0 0 1-13 15M29 38l-6-2 3-6"/></g>')
+}
+function directionButton(compact=false){
+ return '<button class="turnBtn" data-command="direction" title="横竖屏" aria-label="横竖屏，当前'+directions[direction]+'">'+rotationArt()+(compact?'':'<span>横竖屏</span>')+'</button>'
+}
+function directionArt(key){
+ if(key==='auto')return rotationArt()
+ const wide=key==='landscape',w=wide?36:22,h=wide?23:36
+ const x=(40-w)/2,y=(40-h)/2
+ return svg('40 40',rect(x,y,w,h,5,'#ffcf77','#753f25',2.4)+rect(x+3,y+3,w-6,h-6,3,'#478c7d')+
+  line('M16 '+(y+5)+'h8','#fbf4ce',1.8)+
+  '<g transform="translate(20 21)" stroke="#733719" stroke-width="1.2"><path d="M-7 0Q-6-4-3-3Q0-7 3-3Q6-4 7 0" fill="#fff9df"/><path d="M-8 0H8Q6 6 0 6Q-6 6-8 0" fill="#f17e3d"/><path d="M-4 6H4"/></g>')
+}
+const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement)
+function directionPage(){
+ const options=Object.entries(directions).map(([key,title])=>
+  '<button class="dirOption" data-command="dir-'+key+'" aria-pressed="'+(direction===key)+'">'+directionArt(key)+'<b>'+title+'</b></button>').join('')
+ const full=(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen||isFull())?
+  button('full',isFull()?'退出全屏':'全屏玩'):''
+ return '<section class="paper dirPaper" role="dialog" aria-modal="true" aria-labelledby="dirTitle"><h2 id="dirTitle">屏幕方向</h2>'+
+  '<div class="dirOptions" role="group" aria-label="选择游戏方向">'+options+'</div>'+
+  '<p id="dirHint" role="status"></p><div class="dirFoot">'+full+button('dirDone',directionFrom==='pause'?'返回暂停菜单':'完成',true)+'</div></section>'
+}
+function showDirection(){
+ if(dialog!=='direction'||!$('dirHint'))return
+ let hint=direction==='auto'?'跟随手机方向':layout.turn?'请将手机转到'+directions[direction]+'握持':'已固定为'+directions[direction]
+ if(fullProblem)hint=fullProblem
+ else hint+=directionSaved?' · 已记住选择':' · 仅本次有效'
+ setText($('dirHint'),hint)
+}
+function lockIfAvailable(){
+ // Rotation inside the page also works without full screen or orientation permissions.
+ const api=window.screen?.orientation
+ try{
+  if(!isFull()||direction==='auto'){api?.unlock?.();return}
+  api?.lock?.(direction)?.catch(()=>{})
+ }catch{}
+}
+function fullChanged(){
+ lockIfAvailable();requestFit()
+ if(dialog==='direction'||dialog==='pause')panel(dialog)
+}
+async function toggleGameFull(){
+ fullProblem=''
+ try{
+  const root=document.documentElement
+  if(isFull())await (document.exitFullscreen||document.webkitExitFullscreen).call(document)
+  else await (root.requestFullscreen||root.webkitRequestFullscreen).call(root)
+ }catch{
+  fullProblem='浏览器未开启全屏，仍可切换方向'
+  if(dialog==='direction')showDirection()
+  else pop(640,300,fullProblem)
+ }
+}
+function displayCommand(key){
+ if(key==='direction'&&(dialog==='entrance'||dialog==='pause')){
+  directionFrom=dialog;fullProblem='';panel('direction')
+ }else if(dialog==='direction'&&key==='dirDone')panel(directionFrom)
+ else if(dialog==='direction'&&key.startsWith('dir-')&&ownsKey(directions,key.slice(4))){
+  direction=key.slice(4);fullProblem=''
+  try{localStorage.setItem(directionKey,direction);directionSaved=true}catch{directionSaved=false}
+  fit();panel('direction');lockIfAvailable()
+ }else return false
+ return true
+}
+// A rotated game swaps the viewport axes. Container queries already use the logical size.
+// Keep the original stylesheet for exports and restore it on return to the native orientation.
+function turnStyles(rotated){
+ const css=inviteShell.style
+ if(!rotated){document.head.querySelector('style').textContent=css;return}
+ const reverse={width:'height',height:'width',portrait:'landscape',landscape:'portrait',vw:'vh',vh:'vw'}
+ document.head.querySelector('style').textContent=css
+  .replace(/@media[^{]+/g,q=>q.replace(/\b(width|height|portrait|landscape)\b/g,k=>reverse[k]))
+  .replace(/(\d)(vw|vh)\b/g,(_,n,u)=>n+reverse[u])
+}
+
 // Keep game state independent of the current viewport and safe areas.
 let hand=null,blockClick=false,layout=null,fitFrame=0
 function fit(){
@@ -5696,23 +5817,31 @@ function fit(){
  const left=padding('left'),top=padding('top')
  const width=view&&view.scale===1?view.width:innerWidth
  const height=view&&view.scale===1?view.height:innerHeight
- const w=Math.max(1,Math.floor(width-left-padding('right')))
- const h=Math.max(1,Math.floor(height-top-padding('bottom')))
- const vertical=h>w,coarse=matchMedia('(pointer:coarse)').matches
+ const boxW=Math.max(1,Math.floor(width-left-padding('right')))
+ const boxH=Math.max(1,Math.floor(height-top-padding('bottom')))
+ const tall=boxH>boxW,vertical=direction==='auto'?tall:direction==='portrait'
+ const turn=vertical===tall?0:tall?90:-90
+ const w=turn?boxH:boxW,h=turn?boxW:boxH
+ const coarse=matchMedia('(pointer:coarse)').matches
  const triple=state.pans.length===3
- const fluid=triple||vertical||w<1152||h<710||coarse&&(w/h<1.48||w/h>1.8)
+ const fluid=!!turn||triple||vertical||w<1152||h<710||coarse&&(w/h<1.48||w/h>1.8)
  const old=layout
- layout={w,h,vertical,fluid,triple}
+ layout={w,h,vertical,fluid,triple,turn}
+ if(!!old?.turn!==!!turn)turnStyles(!!turn)
+ const screenTools=coarse||navigator.maxTouchPoints>0||Math.min(w,h)<=700||direction!=='auto'
+ root.classList.toggle('screenTools',screenTools)
+ root.classList.toggle('tightTools',screenTools&&w<(vertical?435:1000))
+ root.classList.toggle('tinyTools',screenTools&&w<(vertical?312:560))
  root.classList.toggle('triple',triple)
- if(old&&(old.w!==w||old.h!==h||old.fluid!==fluid)){
+ if(old&&(old.w!==w||old.h!==h||old.fluid!==fluid||old.turn!==turn)){
   if(hand)blockClick=true
   resetHand()
  }
  root.classList.toggle('fluid',fluid)
  root.classList.toggle('vertical',vertical)
- root.style.left=(left+w/2)+'px';root.style.top=(top+h/2)+'px'
+ root.style.left=(left+boxW/2)+'px';root.style.top=(top+boxH/2)+'px'
  root.style.width=(fluid?w:1280)+'px';root.style.height=(fluid?h:800)+'px'
- root.style.transform='translate(-50%,-50%) scale('+(fluid?1:Math.min(w/1280,h/800))+')'
+ root.style.transform='translate(-50%,-50%) rotate('+turn+'deg) scale('+(fluid?1:Math.min(w/1280,h/800))+')'
  if(fluid){
   const px=(key,val)=>root.style.setProperty('--'+key,Math.round(val)+'px')
   const clamp=(min,value,max)=>Math.min(max,Math.max(min,value))
@@ -5756,7 +5885,8 @@ function fit(){
  }
  if(fluid)fitHint();else{$('tipText').style.fontSize='';delete $('tipText').dataset.measure}
  if(focusButton)pointLesson()
- if(old&&old.vertical!==vertical&&state.play&&!dialog&&!state.ended){
+ if(dialog==='direction')showDirection()
+ if(old&&(old.vertical!==vertical||old.turn!==turn)&&state.play&&!dialog&&!state.ended){
   save();panel('pause')
  }
 }
@@ -5777,7 +5907,8 @@ window.addEventListener('resize',requestFit)
 window.addEventListener('orientationchange',requestFit)
 window.visualViewport?.addEventListener('resize',requestFit)
 window.addEventListener('pageshow',requestFit)
-document.addEventListener('fullscreenchange',requestFit)
+document.addEventListener('fullscreenchange',fullChanged)
+document.addEventListener('webkitfullscreenchange',fullChanged)
 fit()
 
 $('shop').innerHTML=svg('40 40',rect(6,13,28,22,3,'#f1c57a',brown,3)+rect(12,22,9,13,1,'#b87c4b',brown,2)+rect(24,21,7,7,1,'#fff9ec',brown,2)+path('M7 4H33L38 16Q34 22 28 16Q24 22 20 16Q16 22 11 16Q7 22 2 16Z','#e77745',brown,3)+line('M15 7L13 15M25 7L27 15','#fff5cf',4))+'小店'
@@ -6826,7 +6957,7 @@ function pauseModes(s){
   `上菜 ${s.served} 份　·　好火候 ${s.perfect} 份　·　${s.review?'模拟收入':'待入账'} ${s.profit} 金币`
  return `<h2>${heading}</h2><p class="ledger">${detail}</p>
  ${s.node?goalsStrip(s):''}<p>${persisted?'已保存。暂停时炉火和所有计时都会停下。':checkStorage()}</p>
- <div class="actions">${button('sound','声音设置')}${button('full',document.fullscreenElement?'退出全屏':'全屏')}${routeButtons(s)}${button('resume','继续',true)}</div>`
+ <div class="actions">${button('sound','声音设置')}${button('full',isFull()?'退出全屏':'全屏')}${routeButtons(s)}${button('resume','继续',true)}</div>`
 }
 
 let postcardFrom='modes'
@@ -7585,6 +7716,7 @@ function panel(name){
  const c=$('cover'),s=state
  c.dataset.screen=name
  c.className=dialog?'open':''
+ if(name==='direction'){c.innerHTML=directionPage();showDirection();return}
  if(name==='selectDay'){
   c.innerHTML='<section class="paper chapter picker" role="dialog" aria-label="主线选关">'+dayPicker(s)+'</section>'
   return
@@ -7639,7 +7771,7 @@ function panel(name){
   style='chapter adventure'
   h=name==='wave'?wavePage(s):name==='treasures'?treasures(s):storyWall(s,name==='finale')
  }else if(name==='pause'){
-  h=`<h2>歇一歇</h2><p class="ledger">第 ${s.day} 天　·　已上菜 ${s.served} 份　·　${s.replay?'模拟收入':'本日收入'} ${s.profit} 金币</p><p>今日心愿　·　${goalText(s)} ${s.wish?'✓':''}<br>${wishStatus(s)!==goalText(s)?wishStatus(s):''}</p><p>炉火和客人都在等你。17 秒内接连上菜能多赚小费。<br>点茶壶延长客人的等待时间，每 ${s.shop[5]?12:20} 秒可再添一次茶。</p><p>${persisted?'已自动保存。重新打开可接着做这一单。':'当前浏览器无法存档，关闭后本次进度会丢失。'}</p><div class="actions pauseBtns">${button('sound','声音设置')}${button('full',document.fullscreenElement?'退出全屏':'全屏')}${s.replay?button('leaveReplay','退出补星'):button('passport','成长手账')}${button('resume','继续营业',true)}</div>`
+  h=`<h2>歇一歇</h2><p class="ledger">第 ${s.day} 天　·　已上菜 ${s.served} 份　·　${s.replay?'模拟收入':'本日收入'} ${s.profit} 金币</p><p>今日心愿　·　${goalText(s)} ${s.wish?'✓':''}<br>${wishStatus(s)!==goalText(s)?wishStatus(s):''}</p><p>炉火和客人都在等你。17 秒内接连上菜能多赚小费。<br>点茶壶延长客人的等待时间，每 ${s.shop[5]?12:20} 秒可再添一次茶。</p><p>${persisted?'已自动保存。重新打开可接着做这一单。':'当前浏览器无法存档，关闭后本次进度会丢失。'}</p><div class="actions pauseBtns">${button('sound','声音设置')}${button('full',isFull()?'退出全屏':'全屏')}${s.replay?button('leaveReplay','退出补星'):button('passport','成长手账')}${button('resume','继续营业',true)}</div>`
  }else if(['morning','end','fail','diary','letter'].includes(name)){
   style='chapter '+(name==='diary'?'diary':'')
   h=name==='morning'?morning(s):name==='diary'?journal(s):name==='letter'?letterPage(s):report(s)
@@ -7656,11 +7788,12 @@ function panel(name){
  c.innerHTML=`<section class="paper ${style}" role="dialog" aria-modal="true">${h}</section>
  <div class="sideTools"><button data-command="door" aria-label="回到店门口" title="回到店门口">${entryLink}</button>
  ${['pause','passport'].includes(name)?'<button data-command="how" class="helpDot" title="新手小抄" aria-label="新手小抄">?</button>':''}
+ ${name==='pause'?directionButton(true):''}
  ${name==='pause'?'<button data-command="mute"></button>':'<button data-command="sound" title="声音设置" aria-label="声音设置">'+earIcon(mixSilent()?'mute':'speaker')+'</button>'}</div>`
  if(name==='pause')refreshMixer()
 }
 function command(key){
- if(audioCommand(key))return
+ if(displayCommand(key)||audioCommand(key))return
  if(!key.startsWith('try-'))soundFx(key==='begin'||key==='welcome'?'arrive':/^(passport|diary|postcards|letter|vol-|arc-|look-|path-|badges|equipment|modes|saves|read-|stamps)/.test(key)?'page':'tick')
  if(welcomeCommand(key)||postCommand(key)||hallCommand(key)||boardCommand(key)||bookCommands(key)||campaignAction(key)||modeActions(key))return
  if(key==='begin'&&state.opening){state.opening=false;save();panel('');return}
@@ -7690,12 +7823,7 @@ function command(key){
   }
  }
 
- if(key==='full'){
-  try{
-   const task=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-   task.then(()=>{if(dialog==='pause')panel('pause')}).catch(()=>pop(640,300,'浏览器未开启全屏'))
-  }catch{pop(640,300,'当前浏览器不支持全屏')}
- }
+ if(key==='full')toggleGameFull()
 }
 
 function resetHand(){
@@ -7710,15 +7838,23 @@ function resetHand(){
  ghost.hidden=true;ghost.innerHTML='';ghost.classList.remove('byFinger')
 }
 function locate(x,y){
- const g=$('game'),r=g.getBoundingClientRect()
- return {x:(x-r.left)*g.offsetWidth/r.width,y:(y-r.top)*g.offsetHeight/r.height}
+ const g=$('game'),r=g.getBoundingClientRect(),u=(x-r.left)/r.width,v=(y-r.top)/r.height
+ if(layout.turn===90)return {x:v*g.offsetWidth,y:(1-u)*g.offsetHeight}
+ if(layout.turn===-90)return {x:(1-v)*g.offsetWidth,y:u*g.offsetHeight}
+ return {x:u*g.offsetWidth,y:v*g.offsetHeight}
+}
+// Map a point inside an upright button to client coordinates before computing game coordinates.
+function localAnchor(r,u,v){
+ const a=layout.turn===90?1-v:layout.turn===-90?v:u
+ const b=layout.turn===90?u:layout.turn===-90?1-u:v
+ return locate(r.left+r.width*a,r.top+r.height*b)
 }
 function anchorPoint(x,y){
  if(!layout?.fluid)return {x,y}
  const id=y<230?'v'+Math.round((x-218)/415):y<400?'note':x===640?'tea':'w'+(state.pans.length===3?Math.round((x-200)/390):Number(x>640))
  const b=$(id),r=b?.getBoundingClientRect()
  if(!r||!r.width)return {x:layout.w/2,y:layout.h*.4}
- const pt=locate(r.x+r.width/2,r.y+r.height*(id==='tea'? .08:.49))
+ const pt=localAnchor(r,.5,id==='tea'? .08:.49)
  if(id==='note')pt.y+=12
  pt.x=Math.min(layout.w-54,Math.max(54,pt.x))
  return pt
@@ -7848,6 +7984,7 @@ $('game').addEventListener('click',e=>{
 window.addEventListener('keydown',e=>{
  if(e.isTrusted&&!isMuteControl(e.target)&&(e.key===' '||e.key==='Enter'))wakeAudio()
  if(dialog==='profile'&&e.target.id==='chefNick'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();postCommand('keepName');return}
+ if(e.key==='Escape'&&dialog==='direction'){panel(directionFrom);return}
  if(e.key==='Escape'&&dialog==='selectDay'){panel(selectFrom);return}
  if(e.key==='Escape'&&dialog==='postcards'){modeActions('postcardBack');return}
  if(e.key==='Escape'&&dialog==='activities'){welcomeCommand('visitBack');return}
@@ -7858,7 +7995,7 @@ window.addEventListener('keydown',e=>{
  }
  if(e.key==='Escape'&&(dialog==='daily'||dialog==='how')){boardCommand(dialog==='daily'?'dailyBack':'howBack');return}
  if(e.key==='Escape'&&dialog==='mixer'){audioCommand('mixBack');return}
- if(e.key==='Escape'&&!document.fullscreenElement){
+ if(e.key==='Escape'&&!isFull()){
   resetHand();panel(dialog==='preview'?'decor':dialog?homePanel():'pause')
  }
 })
