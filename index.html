@@ -2058,13 +2058,51 @@ body{position:fixed;inset:0}
 }
 .fairGifts li:not(.canTake,.received) svg{filter:saturate(.4);opacity:.73}
 .fairGifts .canTake svg{filter:drop-shadow(0 0 4px #ff9120)}
+/* Third stove opens after the first ten days. Keep seasonings outside its hit area. */
+#game:not(.triple) :is(#w2,#batch2,#portion20,#portion21,#try2){display:none!important}
+#game.triple #stoves :is([data-pan="1"],#batch1){--anchor:calc(2 * var(--gap) + var(--pan))}
+#game.triple #stoves :is([data-pan="2"],#batch2){--anchor:calc(3 * var(--gap) + 2 * var(--pan))}
+#game.fluid.triple:not(.vertical) #spices{justify-self:end;margin-right:var(--gap);margin-left:0}
+#game.fluid.triple #stoves>.batch{left:calc(var(--anchor) + var(--pan)*.05)!important;width:calc(var(--pan)*.90);height:clamp(27px,var(--handle),42px)}
+#game.fluid.triple .wok .status{width:100%;left:0;font-size:min(var(--label),calc(var(--pan) * .11));padding:0 1px}
+#game.fluid.triple .part :is(b,span.flavor){padding-inline:2px;font-size:min(var(--small),calc(var(--pan)*.102))}
+#game.fluid.triple #coach .tasteButtons{gap:3px;padding:2px}
+#game.fluid.triple.vertical #coach .tasteButtons{grid-template-columns:repeat(3,minmax(0,1fr))}
+#game.fluid.triple:not(.vertical) #coach .tasteButtons{display:grid;grid-template-rows:repeat(3,minmax(0,1fr))}
+#game.fluid.triple #coach .tasteButtons button{height:100%;font-size:var(--small);line-height:1.05}
+.ownerTag{display:inline-flex;align-items:center;justify-content:center;gap:.5em;max-width:100%;padding:.12em .84em .12em .32em;border:2px solid #bd8040;color:var(--pine);border-radius:42px;background:#ffebbe;box-shadow:0 3px #e3b571,inset 0 2px #fff6d5;font-size:22px;margin:8px auto 12px}
+.ownerTag svg{width:1.85em;height:1.65em;flex:none}
+.ownerTag span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:900}
+.ownerTag small{color:#8e4d24;font-size:.78em;white-space:nowrap}
+#game.fluid .ownerTag{font-size:clamp(13px,min(5.6cqw,5cqh),23px);margin:0;min-height:29px;max-height:100%;padding:.06em .58em;gap:.25em}
+#game.fluid .ownerTag svg{height:1.48em}
+@container yr-menu (max-height:222px){#game.fluid #cover.entrance .entryCard{grid-template-rows:1fr 29px 23px 42px 40px;gap:2px;padding-block:4px}}
+#game .mail .hostLabel input[aria-invalid]{outline:2px solid #bc4c2c}
+.chefStats{display:grid;grid-template-columns:repeat(3,1fr);gap:.4em;margin:.8em 0;font-size:.9em}
+.chefStats div{padding:.75em .1em;border-radius:14px;background:#ffe3aa;color:#86401d}
+.chefStats b{display:block;font-size:1.55em;color:#245b4c;font-variant-numeric:tabular-nums}
+#game .mail .rankNote{font-size:.87em;text-align:center;color:#80502b;margin-top:.65em}
+.entry .quickDays{color:#195f51;width:100%;font-weight:900}
+#game #cover .picker{max-width:900px;overflow:auto}
+.levelGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1.1vmin,12px);margin:14px auto}
+.levelCell{padding:6px 0 7px;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;justify-items:center;align-content:center;gap:2px;color:#185a4d;background:linear-gradient(#fffdf1,#fbe6bb);border:2px solid #b57843;box-shadow:0 3px #995930;border-radius:14px;min-height:50px}
+.levelCell b{font-size:clamp(18px,3.1vmin,28px);line-height:1.05}
+.levelCell.gold{background:linear-gradient(#fff3b1,#ffc76d);color:#8a3818}
+.levelCell:disabled{background:#e7d6b5;color:#83644a;box-shadow:0 2px #bc976d;border-color:#caa57a}
+.levelCell small{font-size:clamp(10px,1.8vmin,15px)}
+#game #cover.open .paper.picker .levelGrid .levelCell .starline{width:90%;min-width:0;display:flex;justify-content:center;gap:0}
+#game #cover.open .paper.picker .levelGrid .levelCell .starline svg{flex:0 1 32%;min-width:0;max-width:23px;width:32%;height:auto;aspect-ratio:1}
+#game.fluid #cover.open .paper.picker .actions{position:static}
+#game.fluid #cover.open .paper.picker .levelGrid{margin:8px 0}
+@media(max-width:420px){.levelGrid{grid-template-columns:repeat(5,minmax(0,1fr))}.levelCell{min-height:45px;padding:2px 0}}
+@media(max-height:485px) and (min-width:560px){.levelGrid{grid-template-columns:repeat(10,minmax(0,1fr));margin:8px auto}.levelCell{padding:2px 0;min-height:41px}}
 </style>
 </head>
 <body>
-<main id="game" aria-label="映然，双锅小炒店">
+<main id="game" aria-label="映然，巷口小炒店">
 <div id="kitchen"></div>
 <div id="trinkets"></div><div id="guests"></div>
-<div id="coach" hidden><button id="targetDish"></button><div id="lastTaste"></div><div class="tasteButtons"><button id="try0" data-try="0"></button><button id="try1" data-try="1"></button></div></div>
+<div id="coach" hidden><button id="targetDish"></button><div id="lastTaste"></div><div class="tasteButtons"><button id="try0" data-try="0"></button><button id="try1" data-try="1"></button><button id="try2" data-try="2"></button></div></div>
 <div id="hud"><button class="hudchip" id="duel" hidden></button><span id="sign"></span><span id="day" class="hudchip"></span><span id="quota" class="hudchip"></span><button id="journal" class="hudchip" aria-label="查看今日心愿和三十天手账"></button><span id="cash" class="hudchip"></span><button class="hudchip" id="shop" aria-label="小店管理"></button><button class="hudchip" id="book" aria-label="菜谱"></button><button id="pause" class="circleBtn" aria-label="暂停"></button></div>
 <div id="note"><button id="daySlip" hidden type="button">任务 <span id="slipScore"></span></button><span id="tipText" role="status"></span><button id="skipLesson" type="button" aria-label="跳过新手引导" hidden>跳过</button><button id="kitchenMute" type="button" aria-label="全部静音"></button></div>
 <div id="lessonHand" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" aria-hidden="true"><g stroke="#66331f" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M19 29L6 14Q2 8 7 5Q10 3 15 8L26 19Q28 12 35 16Q40 12 45 19Q52 19 52 28L49 38L35 49L11 42Q4 39 7 33Q9 29 19 34Z" fill="#fff6d6"/><path d="M26 19l3 4 M35 16l3 5 M44 19l2 4" fill="none"/><path d="M33 47L49 35L54 42L39 54Z" fill="#e9582d"/></g></svg></div>
@@ -2898,7 +2936,7 @@ const dishes=[
 const upgrades=[
  ['防糊锅','出锅时间延长 3 秒',75],
  ['桂花茶','每次添茶多恢复 5 秒',65],
- ['旺火灶','炒菜用时减少 20%',130],
+ ['旺火灶','基础炒菜用时减少 20%',130],
  ['黄铜锅铲','颠锅奖励从 2 增至 6 金币',105],
  ['火候计','好火候延至 4 秒',155],
  ['青瓷快壶','沏茶缩短至 12 秒',125]
@@ -2911,13 +2949,19 @@ const styles=[
 ]
 const specials={
  5:{name:'熊猫美食家',task:'好火候出锅',tip:20,color:'#994d29',pass:(o,p)=>p.perfect},
- 6:{name:'快递小狐',task:'15 秒内上菜',tip:18,color:'#305c88',pass:o=>o.elapsed<=15},
+ 6:{name:'快递小狐',task:'20 秒内上菜',tip:18,color:'#305c88',pass:o=>o.elapsed<=20},
  7:{name:'招财猫',task:'等餐时添茶',tip:16,color:'#b64436',pass:o=>o.tea}
 }
 const modeNames={calm:'悠闲经营',endless:'无限经营',rush:'极限挑战',practice:'厨艺练习'}
 const drill=s=>s.mode==='rush'||s.mode==='practice'
 const gear=(s,i)=>!drill(s)&&s.shop[i]
-const durationOf=(s,d)=>d.sec*(gear(s,2) ? .8 : 1)
+// Roll once when the second ingredient goes in. The running timer is saved with the wok.
+const baseCookTime=(s,d)=>d.sec*(gear(s,2) ? .8 : 1)
+const durationOf=(s,d)=>baseCookTime(s,d)+3+Math.floor(Math.random()*3)
+function cookRange(s,d){
+ const base=baseCookTime(s,d)
+ return Number((base+3).toFixed(1))+'–'+Number((base+5).toFixed(1))
+}
 const rushSeconds=90
 const seasonDays=[
  {name:'早市赶集',desc:'每份招牌多卖 12 金币',goal:'送出两份招牌',met:s=>s.duoServed===2},
@@ -3394,6 +3438,10 @@ function tasting(s,pan){
 const perfectTime=s=>gear(s,4)?4:2.5
 const tossTip=s=>gear(s,3)?6:2
 const empty=()=>({stage:'empty',first:'',turn:false,time:0,recipe:-1,flavor:''})
+const thirdDay=11
+const panCount=s=>s.mode||s.legacyFailed||s.day>=thirdDay?3:2
+const panName=(s,i)=>i===0?'左锅':i===1&&s.pans.length===3?'中锅':'右锅'
+const panCenter=(s,i)=>s.pans.length===3?200+390*i:329+622*i
 const fresh=()=>({day:1,money:0,shop:upgrades.map(()=>false),owned:[true,true,false,false],theme:0})
 const chapter=[null,
  {title:'初来巷口',task:'亲手调味并送出一份菜',face:0,focus:0,quote:'“我闻着香味来的！老板，第一盘能不能给我呀？”',guide:'左锅已经做好了。点锅装盘，再点小橘。下一单照气泡配食材，调料可以直接拖进锅。',out:'小橘在门口画了一只小鱼，说这样就能找到回来的路。'},
@@ -3401,7 +3449,7 @@ const chapter=[null,
  {title:'新摊鸡蛋饼',task:'把好火候的土豆鸡蛋饼送到桌上',face:1,focus:10,quote:'“老板，要一张土豆鸡蛋饼！边上煎得脆一点。”',guide:'今天学会新菜！土豆和鸡蛋一起下锅。熟了赶快点锅装盘，装盘后还可以慢慢调味。',out:'白桃留下了一小束雏菊。小橘托她捎话，明天还来吃老样子。'},
  {title:'一锅两味',task:'送对两份不同口味的番茄炒蛋',face:0,focus:0,quote:'“我还是老样子。白桃说她那份想试试酱油！”',guide:'番茄和鸡蛋下锅后点「做双份」，出锅分两盘，分别加盐和酱油。分开炒也能完成心愿。',out:'两只小碟叠在桌边，小橘说，下次一定把跑腿的小狐也叫来。'},
  {title:'风送饭香',task:'拿到快递小狐的特别小费',face:6,focus:2,choices:[2,3],quote:'“等会儿还要去巷尾送一单。能先帮我炒一份吗？”',guide:'小狐在第三个位置，下一位也赶时间。快手招牌容易腾出锅，慢火菜卖得更贵。',out:'小狐把邀请卡挨家送到。明天，街坊们要来拼一张长桌。'},
- {title:'小橘的长桌',task:'相邻两单不超 12 秒，连续送出 3 份',face:0,focus:6,choices:[6,1],quote:'“今天我来收尾。等大家都吃上了，给你看个好东西。”',guide:'十位街坊分批入座，桌上吃完才换下一批。试着把两盘招牌和第三道菜接连送出去。',out:'天色渐暗，小橘把一个牛皮纸袋压在了空盘子底下。'}
+ {title:'小橘的长桌',task:'相邻两单不超 17 秒，连续送出 3 份',face:0,focus:6,choices:[6,1],quote:'“今天我来收尾。等大家都吃上了，给你看个好东西。”',guide:'十位街坊分批入座，桌上吃完才换下一批。试着把两盘招牌和第三道菜接连送出去。',out:'天色渐暗，小橘把一个牛皮纸袋压在了空盘子底下。'}
 ]
 const arcs=['小橘的长桌','白桃的花店','阿栗的书展','阿柴的早班车','小灰的夜市']
 const gifts=['橘猫木牌','窗边小白花','枫叶书签','末班车灯','团圆灯笼','街坊相框','星河花灯','金色围裙']
@@ -3424,8 +3472,8 @@ const route=[
  ['书店新邻居','番茄土豆片调味后送达','我是隔壁书店的阿栗。我爱吃加盐的滑蛋，还带来一张夹在旧书里的菜谱。','新菜是番茄和土豆。阿栗坐在最右边，给他的滑蛋肉片加盐。','阿栗说书店缺一张菜单，想把你做过的菜都画下来。',[12],[-1,-1,11,9,6,5,0,7,10,4],'1026347510'],
  ['安静的午后','让熊猫吃到好火候','书店有位不爱说话的客人，今天特意来尝你的手艺。','熊猫在右边。优先把他的菜趁热装盘，拿到美食家的小费。','熊猫留下半张书评，另一半画满了锅和铲子。',[2,8],[-1,-1,12,6,7,3,10,4,0,11],'2153674012'],
  ['两本书两份饭','同桌两份菜相隔不超过 8 秒','我们想一边看书一边吃饭。两道菜一起上，行吗？','首桌两份菜不同。先把两道菜都装盘，第一份送出才开始倒数 8 秒。','两位读者换了书，也换着尝了彼此的菜。',[9,3],[2,7,10,-1,-1,0,5,12,1,11],'2410367501',[[0,1]]],
- ['阿栗的老样子','阿栗的滑蛋肉片达到好火候','还是那份滑蛋。小狐在门口等着取新书，你先忙。','小狐只给 15 秒争取小费。可以两锅一起炒，先装好阿栗的滑蛋。','书刚好赶上了邮车，阿栗在门口挥了好久的手。',[6,8],[11,2,10,-1,-1,9,12,5,1,0],'2610347510'],
- ['书展散场','相邻不超 12 秒，连上 4 份','看完书展的客人往这边来了，中间有一点空档。','每拨可停下来等下一桌，休息时连单计时也暂停。','旧书展结束了，门口竖起了下一场朗读会的牌子。',[4,7],[-1,-1,9,3,2,11,12,0,5,10],'2346157012'],
+ ['阿栗的老样子','阿栗的滑蛋肉片达到好火候','还是那份滑蛋。小狐在门口等着取新书，你先忙。','小狐只给 20 秒争取小费。可以两锅一起炒，先装好阿栗的滑蛋。','书刚好赶上了邮车，阿栗在门口挥了好久的手。',[6,8],[11,2,10,-1,-1,9,12,5,1,0],'2610347510'],
+ ['书展散场','相邻不超 17 秒，连上 4 份','看完书展的客人往这边来了，中间有一点空档。','每拨可停下来等下一桌，休息时连单计时也暂停。','旧书展结束了，门口竖起了下一场朗读会的牌子。',[4,7],[-1,-1,9,3,2,11,12,0,5,10],'2346157012'],
  ['灯下读书','完成两组 8 秒同桌单','两桌人各带了一盏灯，我给你留了靠窗的位置。','第一拨和第二拨都有同桌菜。看清同桌编号，成对装盘再上。','阿栗合上书，把一片枫叶夹进了今晚的便笺。',[6,7],[11,10,2,5,3,12,-1,-1,0,9],'2103464157',[[0,1],[3,4]]],
  ['早班车','焖饭开炒后用另一锅开炒','我是阿柴，开第一班车。土豆焖饭要酱油，回来的时候我还来吃！','土豆和米饭先下锅，焖饭还在炒时，立刻用另一口锅开炒第三单。','早班车出发了，窗玻璃上留着一个圆圆的笑脸。',[13],[-1,-1,2,6,7,5,10,1,11,12],'3046257103'],
  ['晨雾中的客人','拿到小狐和熊猫两份小费','雾还没散，小狐急着送报。下一班坐着一位美食家。','第一拨赶时间，第二拨看火候。两位的特别小费都拿到才算成功。','车灯穿过薄雾，屋檐下的报纸还带着油墨香。',[2,11],[-1,-1,9,13,10,7,0,5,3,12],'0365127430'],
@@ -3433,9 +3481,9 @@ const route=[
  ['司机的老样子','阿柴和乘客的菜在 8 秒内送齐','今天带了位乘客。我的老样子，他吃点快的。','先下土豆焖饭，再起锅炒饭。两道都能上桌了，再送出第一盘。','车票背面多了一张手绘的巷口小店地图。',[5,1],[13,2,9,-1,-1,11,7,12,0,10],'3401265710',[[0,1]]],
  ['交班时刻','两份招牌都达到好火候','来替班的两个人会一起到，给他们留口热锅吧。','第二拨才有招牌双单。用一口锅做双份，装盘时两份一起算火候。','交接班的小本子上写着，明天一起在老地方见。',[2,7],[11,6,8,-1,-1,9,13,4,1,10],'3612407350'],
  ['末班车到站','送出 5 份好火候','最后一趟车已经进站。今晚我也能坐下来慢慢吃了。','锅熟了先点锅装盘，调味不影响火候。招牌合炒能一次做好两份。','阿柴把车票压在小车灯下，灯还亮着。',[6,3],[-1,-1,13,7,4,12,10,11,5,9],'0135267401'],
- ['夜市点灯','番茄炒青椒颠锅后送达','我是夜市的小灰。我爱吃加醋的番茄炒青椒，做完我去挂灯。','新菜用番茄和青椒，只炒 4 秒。开炒就点锅颠勺，别错过。','第一盏灯亮了，小灰往桌上铺了一张夜市地图。',[14],[-1,-1,2,6,8,5,13,7,10,12],'4036257104'],
+ ['夜市点灯','番茄炒青椒颠锅后送达','我是夜市的小灰。我爱吃加醋的番茄炒青椒，做完我去挂灯。','新菜用番茄和青椒，看锅上的倒计时。开炒就点锅颠勺，别错过。','第一盏灯亮了，小灰往桌上铺了一张夜市地图。',[14],[-1,-1,2,6,8,5,13,7,10,12],'4036257104'],
  ['四味小摊','盐、酱油、辣椒和醋各送对一次','四个摊主都来了，每个人都带了自己喜欢的味道。','按气泡调味。每种口味第一次成功上桌时，进度就会多一格。','四位摊主把调料罐摆成一排，给明晚留出了桌子。',[0,11],[-1,-1,5,14,9,3,13,8,12,4],'3406257104'],
- ['夜市联桌','完成同桌奖并拿到小狐小费','两摊拼成一桌，小狐得把吃的送到河对岸去。','第一拨有一组同桌菜。小狐在第二拨，两口锅留一个给他。','小狐赶在渡船离岸前，跳上了最后一级台阶。',[4,8],[12,7,0,-1,-1,2,13,5,1,14],'4103267501',[[0,1]]],
+ ['夜市联桌','完成同桌奖并拿到小狐小费','两摊拼成一桌，小狐得把吃的送到河对岸去。','第一拨有一组同桌菜。小狐在第二拨，留一口锅给他。','小狐赶在渡船离岸前，跳上了最后一级台阶。',[4,8],[12,7,0,-1,-1,2,13,5,1,14],'4103267501',[[0,1]]],
  ['摊主的老样子','最后一拨三份慢菜全部送达','我的老样子。收摊的三个人还没来，替他们留着火吧。','小灰在左边。最后一桌是三道慢火菜，留一壶茶给他们。','最后一位摊主也坐了下来。小灰数了数，还少几张凳子。',[2,1],[14,5,10,-1,-1,9,0,13,11,8],'4130267501'],
  ['晚宴彩排','拿齐三位特殊客人的小费','明晚这条街的人都要来。今晚先把最忙的那桌试一遍。','三位特殊客人同场。下锅后马上添茶，先照顾小狐和熊猫。','小灰串起一排灯笼，最中间的那盏留给了明天。',[6,3],[11,2,10,-1,-1,9,14,0,13,12],'5670413201'],
  ['巷口团圆饭','拿到两份特殊小费并完成同桌奖','灯都挂好了。你先给街坊们上菜，最后一盘留给我。','第二拨接待三位特殊客人，第三拨把饼和滑蛋一起送上。最后是小灰。','最后一盏灯亮了。街坊们挪开盘子，把你也拉进了合影。',[9,7],[-1,-1,0,5,2,12,10,11,13,14],'2305671234',[[6,7]]]
@@ -3463,6 +3511,12 @@ function storyPlan(day,sign,relax){
 const grouped=s=>s.mode?!!s.festival:!s.rescue&&[6,11,12,14,15,16,17,18,20,22,23,24,27,28,29,30].includes(s.day)
 const breakDays=[14,17,18,24,28,29,30]
 const waveSize=s=>!s.mode&&s.day===28&&[3,5].includes(s.arrived)?2:3
+// The UID travels with the order, including both portions of a shared wok.
+function lineUp(s){
+ if(s.rescue)return
+ const queue=s.orders.filter(Boolean).sort((a,b)=>a.uid-b.uid)
+ s.orders=[queue[0]??null,queue[1]??null,queue[2]??null]
+}
 function nextGroup(s){
  const limit=waveSize(s)
  s.intermission=false
@@ -3536,7 +3590,7 @@ function storyDone(s){
 }
 const names=['小橘','白桃','阿栗','阿柴','小灰','熊猫','小狐','招财猫']
 const known=(s,i)=>i>=0&&i<dishes.length&&(!!s.mode||s.day>=unlockAt(i))
-const foxTime=s=>s.relax?22:15
+const foxTime=s=>s.relax?27:20
 const burnTime=s=>7+(gear(s,0)?3:0)+(s.relax?4:0)
 const threshold=s=>Math.ceil(s.target*.6)
 function grade(s){
@@ -3575,7 +3629,7 @@ function openDay(progress,options={}){
  const relax=!!options.relax
  const plan=options.plan||(day>6&&day<=30&&!options.free?storyPlan(day,sign,relax):planDay(day,sign,relax))
  const s={...progress,day,sign,relax,plan,knowsCat:!!options.knowsCat,replay:!!options.replay,opening:true,
-  orders:[],pans:[empty(),empty()],target:plan.length,arrived:0,served:0,lost:0,perfect:0,profit:0,
+  orders:[],pans:range(options.free?3:panCount(progress)).map(empty),target:plan.length,arrived:0,served:0,lost:0,perfect:0,profit:0,
   chain:0,maxChain:0,chainTime:0,tea:0,active:0,plate:-1,season:'',bonus:0,vip:0,play:false,ended:false,
   burns:0,wish:false,duoServed:0,catServed:false,missed:[],rescue:false,paid:false,refills:[],refilled:0}
  addStoryFields(s)
@@ -3590,8 +3644,8 @@ const pairing=(s,q)=>s.orders.filter(o=>o?.status==='wait'&&o.paired&&o.recipe==
 const partFor=(p,n=p.pick)=>p.parts?.[n]
 const picked=p=>partFor(p)||p
 function canDouble(s,i){
- const p=s.pans[i],other=s.pans[1-i]
- return !s.rescue&&p.stage==='cooking'&&!p.pair&&pairing(s,p).length===2&&!(canSeason(other)&&other.recipe===p.recipe)
+ const p=s.pans[i]
+ return !s.rescue&&p.stage==='cooking'&&!p.pair&&pairing(s,p).length===2&&!s.pans.some(q=>q!==p&&canSeason(q)&&q.recipe===p.recipe)
 }
 function possible(s,p){
  const orders=s.orders.filter(o=>o?.status==='wait'&&o.recipe===p.recipe)
@@ -3621,7 +3675,11 @@ function change(s,action){
  const pan=action.i===undefined?s.active:action.i
  const p=s.pans[pan]
  function autoSelect(prefer){
-  s.active=[prefer,1-prefer].find(i=>['empty','one'].includes(s.pans[i].stage))??prefer
+  for(let n=0;n<s.pans.length;n++){
+   const index=(prefer+n)%s.pans.length
+   if(['empty','one'].includes(s.pans[index].stage)){s.active=index;return}
+  }
+  s.active=prefer%s.pans.length
  }
  function clear(i){
   s.pans[i]=empty()
@@ -3631,7 +3689,7 @@ function change(s,action){
  function ready(i){
   const q=s.pans[i]; q.stage='ready';q.time=0
   events.push({type:'done',i})
-  pop(329+622*i,612,'出锅啦！')
+  pop(panCenter(s,i),612,'出锅啦！')
  }
  function plate(i){
   const q=s.pans[i]
@@ -3671,7 +3729,7 @@ function change(s,action){
   if(s.rescue){
    finish(o,true);s.refilled++;clear(i);s.active=i;pop(218+415*j,159,'补餐完成');events.push({type:'serve'});return
   }
-  s.chain++;s.chainTime=12;s.maxChain=Math.max(s.maxChain,s.chain)
+  s.chain++;s.chainTime=17;s.maxChain=Math.max(s.maxChain,s.chain)
   if(q.perfect)s.perfect++
   const vip=specials[o.kind]
   const met=!!vip&&(o.kind===6?o.elapsed<=foxTime(s):vip.pass(o,q))
@@ -3704,7 +3762,8 @@ function change(s,action){
    if(q.parts.some(Boolean)){q.pick=q.parts.findIndex(Boolean);s.plate=i;return}
   }
   clear(i);s.active=i
-  if(s.pans[1-i].stage==='one')s.active=1-i
+  const partial=s.pans.findIndex(q=>q.stage==='one')
+  if(partial!==-1)s.active=partial
   const friend=s.pans.findIndex(q=>q.stage==='plate')
   if(friend>=0)s.plate=friend
  }
@@ -3712,7 +3771,7 @@ function change(s,action){
  case 'double':{
   if(!canDouble(s,pan))break
   p.pair=pairing(s,p).map(o=>o.uid);p.duration+=1.5
-  pop(329+622*pan,585,'一锅两份！')
+  pop(panCenter(s,pan),585,'一锅两份！')
   events.push({type:'add',cue:'double',i:pan})
   break
  }
@@ -3727,7 +3786,7 @@ function change(s,action){
   if(p.parts&&action.part!=null){if(!p.parts[action.part])break;p.pick=action.part}
   const part=picked(p);part.flavor=action.key;part.seasoned=true;part.when=p.stage;part.afterToss=p.turn;s.season=''
   if(p.stage==='plate')s.plate=pan
-  pop(329+622*pan,610,'＋'+flavors[action.key].name)
+  pop(panCenter(s,pan),610,'＋'+flavors[action.key].name)
   events.push({type:'add',cue:action.key==='soy'||action.key==='vinegar'?'pour':'season',i:pan})
   break
  }
@@ -3740,12 +3799,12 @@ function change(s,action){
    if(k===p.first){clear(pan);s.active=pan;break}
    const match=dishes.findIndex(d=>d.pair.includes(k)&&d.pair.includes(p.first))
    if(!known(s,match)){say(match>=10?'第 '+unlockAt(match)+' 天学会'+dishes[match].name+'，点锅可取回食材':'试试另一种食材');break}
-   const other=s.pans[1-pan]
-   if(other.pair&&other.recipe===match){say('另一口锅已经做了双份，点当前锅可取回食材');break}
+   const cooking=s.pans.filter(q=>q.stage==='cooking')
+   if(s.pans.some(q=>q.pair&&q.recipe===match)){say('另一口锅已经做了双份，点当前锅可取回食材');break}
    p.stage='cooking';p.recipe=match;p.time=0;p.duration=durationOf(s,dishes[match]);s.plate=-1
-   if(s.mode&&other.stage==='cooking'){s.overlap++;p.overlap=true;other.overlap=true}
-   if(!s.mode&&!s.rescue&&other.stage==='cooking'&&(s.day===2||s.day===19&&other.recipe===13))s.wish=true
-   autoSelect(1-pan)
+   if(s.mode&&cooking.length){s.overlap++;p.overlap=true;for(const other of cooking)other.overlap=true}
+   if(!s.mode&&!s.rescue&&cooking.some(other=>s.day===2||s.day===19&&other.recipe===13))s.wish=true
+   autoSelect(pan+1)
   }
   events.push({type:'add',cue:p.stage==='cooking'?'pan':'add',i:pan})
   break
@@ -3755,7 +3814,7 @@ function change(s,action){
   if(p.stage==='ready')plate(pan)
   const msg=tasting(s,pan)
   if(msg){say(msg);break}
-  pop(329+622*pan,600,p.perfect?'好火候！':'试味成功')
+  pop(panCenter(s,pan),600,p.perfect?'好火候！':'试味成功')
   clear(pan);s.active=pan;s.season=''
   events.push({type:'serve'})
   if(s.ended)events.push({type:'end'})
@@ -3763,8 +3822,8 @@ function change(s,action){
  }
  case 'rinse':
   if(s.mode==='practice'){
-   clear(0);clear(1);s.active=0;s.season='';s.play=false
-   say('两口锅都洗好啦，重新搭配吧！','rinse')
+   s.pans.forEach((_,i)=>clear(i));s.active=0;s.season='';s.play=false
+   say('锅都洗好啦，重新搭配吧！','rinse')
   }
   break
  case 'wok':
@@ -3777,7 +3836,7 @@ function change(s,action){
   if(p.stage==='cooking'&&!p.turn){
    p.turn=true;p.time+=.8
    events.push({type:'toss',i:pan})
-   pop(329+622*pan,589,s.rescue||s.replay||s.review||drill(s)?'炒香啦':'炒香 +'+tossTip(s))
+   pop(panCenter(s,pan),589,s.rescue||s.replay||s.review||drill(s)?'炒香啦':'炒香 +'+tossTip(s))
    if(p.time>=p.duration)ready(pan)
   }else if(p.stage==='ready'||p.stage==='plate'){
    if(p.stage==='plate'&&s.mode==='practice')return change(s,{type:'taste',i:pan})
@@ -3826,6 +3885,7 @@ function change(s,action){
   for(const t of Object.values(s.tables))if(!t.done)t.left-=dt
   s.tea=Math.max(0,s.tea-dt);s.chainTime=Math.max(0,s.chainTime-dt)
   if(!s.chainTime)s.chain=0
+  let departed=false
   s.orders.forEach((o,j)=>{
    if(!o)return
    if(o.status==='wait'){
@@ -3833,9 +3893,13 @@ function change(s,action){
     if(o.life<=0){finish(o,false);pop(221+j*415,155,'下次再来')}
    }else{
     o.delay-=dt
-    if(o.delay<=0)s.orders[j]=!grouped(s)&&!s.rescue&&s.arrived<s.target?newGuest(s):null
+    if(o.delay<=0){s.orders[j]=null;departed=true}
    }
   })
+  if(departed&&!s.rescue){
+   lineUp(s)
+   if(!grouped(s))for(let j=0;j<3&&s.arrived<s.target;j++)if(!s.orders[j])s.orders[j]=newGuest(s)
+  }
   splitExpired(s)
   if(!s.orders.some(Boolean)){
    if(s.rescue&&s.arrived<s.refills.length)s.orders[1]=newGuest(s)
@@ -3852,7 +3916,7 @@ function change(s,action){
    }else if(q.stage==='ready'&&!q.sample&&!s.rescue&&!teaching(s)){
     q.time+=dt
     if(s.mode!=='calm'&&q.time>=burnTime(s)){
-     q.stage='burnt';q.pair=null;s.burns++;s.chain=0;s.chainTime=0;pop(329+622*i,603,'糊锅啦')
+     q.stage='burnt';q.pair=null;s.burns++;s.chain=0;s.chainTime=0;pop(panCenter(s,i),603,'糊锅啦')
     }
    }
   })
@@ -3984,7 +4048,7 @@ function decodeSave(raw){
    if(o.elapsed===undefined)o.elapsed=Math.max(0,o.wait-o.life)
    if(!Number.isFinite(o.elapsed)||o.elapsed<0)return false
   }
-  return recoverable(t)&&validNumber(t.active,1)&&[-1,0,1].includes(t.plate)&&validNumber(t.served,t.target||Number.MAX_SAFE_INTEGER)&&
+  return recoverable(t)&&validNumber(t.active,t.pans.length-1)&&(t.plate===-1||validNumber(t.plate,t.pans.length-1))&&validNumber(t.served,t.target||Number.MAX_SAFE_INTEGER)&&
    validNumber(t.arrived,t.target)&&validNumber(t.profit)&&validNumber(t.theme,3)&&(!t.season||Object.hasOwn(flavors,t.season))&&
    (t.spices===undefined||Array.isArray(t.spices))&&(t.cooked===undefined||list(t.cooked,15,pct))&&
    (t.tips===undefined||list(t.tips,3))&&
@@ -4136,6 +4200,11 @@ function normalizeProgress(){
  for(const old of [state,album.home,album.story,album.returnTo,...Object.values(album.runs)]){
   if(!old)continue
   addStoryFields(old)
+  lineUp(old)
+  // Upgrade suspended shifts as well as the kitchen currently on screen.
+  if(old.pans.length===2&&(panCount(old)===3||before&&old.day>6)){
+   old.pans.push(empty());changedFormat=true
+  }
   if(!before||old.mode||old.day<=6)continue
   album.market=Math.max(album.market,old.day-7+Number(old.paid))
   Object.assign(old,{mode:'endless',eventId:1,options:[...new Set([old.sign,...freeChoices(old.day)])].slice(0,2),
@@ -4206,7 +4275,7 @@ function inventory(s){
 }
 function recoverable(s){
  return s&&Number.isInteger(s.day)&&s.day>=1&&Number.isInteger(s.money)&&s.money>=0&&Array.isArray(s.shop)&&
-  s.shop.length===6&&Array.isArray(s.owned)&&styles[s.theme]&&s.orders?.length===3&&s.pans?.length===2&&
+  s.shop.length===6&&Array.isArray(s.owned)&&styles[s.theme]&&s.orders?.length===3&&Array.isArray(s.pans)&&(s.pans.length===2||s.pans.length===panCount(s))&&
   s.plan?.length===s.target&&(s.mode?s.day>6&&s.target===({calm:6,endless:10,rush:60,practice:0})[s.mode]&&
    (s.mode!=='rush'||Number.isFinite(s.left))&&(s.mode!=='endless'||seasonDays[s.eventId]):s.target===Math.min(10,5+s.day))&&s.plan.every(o=>dishes[o.recipe]&&flavors[o.flavor])&&
   s.pans.every(q=>['empty','one','cooking','ready','burnt','plate'].includes(q.stage)&&
@@ -4385,7 +4454,7 @@ function jobList(s){
   toss:['颠锅添香','开炒时点锅颠一下，再把菜送到。',s.mode?s.tossed:+(s.tossPay>0),1,'friedRice'],
   heat:['掌握好火候','菜熟后 '+perfectTime(s)+' 秒内装盘并送出。',s.perfect,Math.min(2+tier,s.target),'heat'],
   spice:['尝遍好滋味','送出不同调味的菜，同种调料只算一次。',s.spices.length,Math.min(tier+2,new Set(s.plan.map(o=>o.flavor)).size),'spice'],
-  chain:['连着上菜','每两次上菜之间不超过 12 秒。',s.maxChain,2+Number(tier>0),'shreds'],
+  chain:['连着上菜','每两次上菜之间不超过 17 秒。',s.maxChain,2+Number(tier>0),'shreds'],
   pair:['两份招牌菜','把标有招牌的两份订单分别送对。',s.duoServed,2,'pancake'],
   vip:['特别小费','满足特别客人的要求，收下小费。',s.vip,1,'vip'],
   table:['同桌一起吃','把同一桌的两道菜在 8 秒内送齐。',s.tablesMet,1,'potatoPork']
@@ -4588,6 +4657,40 @@ let rivals=[],candidate=null,friendNote='',readAttempt=0
 function nameTag(x){
  return typeof x==='string'?Array.from(x.normalize('NFKC').replace(/[^\p{L}\p{N}· _-]/gu,'').trim()).slice(0,10).join('').trim():''
 }
+const nicknameKey=storeKey+'.nickname'
+let nickname='',nickLocalOnly=false,profileFrom='entrance',profileStart=false
+try{
+ const prev=localStorage.getItem(nicknameKey)
+ if(prev&&prev!=='我'&&prev===nameTag(prev))nickname=prev
+}catch{}
+function rememberName(field){
+ const name=field.value.trim()
+ if(!name||name==='我'||nameTag(name)!==name){
+  field.setAttribute('aria-invalid','true')
+  postNote('请填写 1–10 个字的昵称，可用汉字、字母或数字，不能只写“我”。')
+  field.focus();return false
+ }
+ field.removeAttribute('aria-invalid')
+ nickname=name
+ try{localStorage.setItem(nicknameKey,nickname);nickLocalOnly=false}catch{nickLocalOnly=true}
+ return true
+}
+function openProfile(start){
+ profileFrom=dialog==='trial'?trialFrom:dialog;profileStart=start
+ panel('profile')
+ if(!nickname)$('chefNick').focus()
+}
+function profilePage(){
+ const stats=friendStats(album,state),worn=wornHonor()
+ return `<div class="postTitle">${shopSeal()}<h2>${profileStart?'给掌柜取个昵称':'我的名片'}</h2></div>
+ <div class="postLetter"><div class="postPet">${diner(0,'happy')}</div><div>
+ <label class="hostLabel">昵称<input id="chefNick" maxlength="10" value="${nickname}" placeholder="输入你的昵称" autocomplete="off" enterkeyhint="done"></label>
+ <div class="rankNote">${chefName(stats.badges)} · 主线 ${progression()} / 30 天</div></div></div>
+ <div class="chefStats"><div><b>${stats.stars}</b>累计星星</div><div><b>${stats.badges}</b>成就徽章</div><div><b>${stats.income}</b>单日最佳营收</div></div>
+ ${worn?'<div class="rankNote">佩戴中 · '+worn.name+'</div>':''}
+ ${postStatus(nickLocalOnly?'浏览器未能记住昵称，仅本次打开有效。':'昵称保存在本机，邀请好友时会带上昵称和成绩。')}
+ <div class="postButtons">${button('postBack','返回')}${profileStart?'':button('profileInvite','邀请好友')}${button('keepName',profileStart?'保存并进店':'保存昵称',true)}</div>`
+}
 function friendStats(a,s){
  if(!a.routes){
   if(a.stars.length===6){
@@ -4620,7 +4723,7 @@ function putRivals(next,note){
 // Public totals are derived when rendering. Keep the stored comparison snapshots unchanged.
 const friendUnits={total:'分',stars:'星',badges:'枚',income:'金币',race:'份'}
 function friendRanks(key){
- const rows=[{...friendStats(album,state),tag:'我',me:true},...rivals.map((t,i)=>({...t,me:false,slot:i}))]
+ const rows=[{...friendStats(album,state),tag:nickname||'我',me:true},...rivals.map((t,i)=>({...t,me:false,slot:i}))]
  for(const row of rows)row.total=row.stars+5*row.badges
  return placeRows(rows.filter(t=>!['income','race'].includes(key)||t[key]),(a,b)=>key==='race'?compareRush(a.race,b.race):b[key]-a[key])
 }
@@ -4839,7 +4942,7 @@ function rivalsPage(){
  const rows=friendRanks(friendType)
  const cards=rows.map(x=>{
   const race=friendType==='race'
-  const title=x.me?'我 · '+chefName(x.badges):x.tag
+  const title=x.me?(nickname||'我')+' · '+chefName(x.badges):x.tag
   const sub=race?x.race.vip+' 个心愿 · 末单 '+x.race.time.toFixed(1)+' 秒':x.stars+' 星 · '+x.badges+' 枚徽章'
   const remove=x.me?'':'<button class="kick" aria-label="移出'+x.tag+'" data-command="removeRival-'+x.slot+'">移出</button>'
   return rankLine(x,title,sub,race?x.race.served:x[friendType],friendUnits[friendType],x.me,remove)
@@ -4916,7 +5019,7 @@ function transition(s){
 function restartDay(){
  const s=state
  if(!s.ended||s.paid)return
- const next=openDay(inventory(s),{replay:s.replay,plan:s.plan,sign:s.sign,relax:s.relax,hard:s.hard,remember:s.remember,knowsCat:s.knowsCat})
+ const next=openDay(inventory(s),{free:!!s.legacyFailed,replay:s.replay,plan:s.plan,sign:s.sign,relax:s.relax,hard:s.hard,remember:s.remember,knowsCat:s.knowsCat})
  if(s.legacyFailed){Object.assign(next,{mode:'endless',node:nextPage('endless'),eventId:s.eventId,friend:s.friend,options:s.options,teaGuests:0,extra:0});extraCounters(next)}
  transition(next)
 }
@@ -4924,13 +5027,19 @@ function refill(){
  const s=state,needed=threshold(s)-s.served
  if(!s.ended||s.paid||needed<=0)return
  s.refills=s.missed.slice(0,needed).map(uid=>({...s.plan[uid],paired:false,table:0,urgent:false}))
- Object.assign(s,{arrived:0,rescue:true,ended:false,pans:[empty(),empty()],plate:-1,season:'',active:0,chain:0,tea:0})
+ Object.assign(s,{arrived:0,rescue:true,ended:false,pans:s.pans.map(empty),plate:-1,season:'',active:0,chain:0,tea:0})
  s.orders=[null,newGuest(s),null]
  transition(s)
 }
 
+let selectFrom='entrance',replayFrom='diary'
+function allowReplay(s,day){
+ return !s.review&&!s.replay&&!s.legacyFailed&&!unreadable&&!!(album.stars[day-1]&1)
+}
 function replayDay(day){
- if(state.review||state.replay||!album.stars[day-1]||!album.plans[day-1]||!(state.opening||state.paid))return
+ if(!allowReplay(state,day))return
+ replayFrom=dialog==='selectDay'?'selectDay':'diary'
+ bookPage=arcOf(day)
  album.home=state
  transition(openDay({...inventory(state),day},{...album.plans[day-1],knowsCat:album.cat,replay:true}))
 }
@@ -4953,7 +5062,7 @@ const trackKey='yingran.sound.track'
 let trackChoice='',trackFailure=''
 const mixDefaults={music:46,effects:66,muted:false,musicOff:false,effectsOff:false}
 const prefs={...mixDefaults}
-let channels,playing='',soundBack='',heatLevel=[-1,-1],audioFailure='',storedAudio=true
+let channels,playing='',soundBack='',heatLevel=[-1,-1,-1],audioFailure='',storedAudio=true
 function loadMix(){
  let raw
  try{
@@ -4995,8 +5104,8 @@ function wakeAudio(){
    const rate=audioCtx.sampleRate,noise=audioCtx.createBuffer(1,rate*3,rate)
    const a=noise.getChannelData(0)
    for(let i=0;i<a.length;i++)a[i]=2*Math.random()-1
-    // Two independent pans. Keep every sound audible on a mono speaker.
-    const sides=[-.44,.44].map(position=>{
+    // Separate stereo positions for left, right and center.
+    const sides=[-.44,.44,0].map(position=>{
      if(!audioCtx.createStereoPanner)return fx
      const pan=audioCtx.createStereoPanner()
      pan.pan.value=position;pan.connect(fx);return pan
@@ -5110,12 +5219,15 @@ function syncMix(){
  switchMusic(volume&&!silent?sceneTune():'')
  syncHeat()
 }
+function audioPan(i){
+ return state.pans.length===3&&dialog!=='trial'&&i>0&&i<3?3-i:i
+}
 function syncHeat(){
  if(!channels)return
  const pans=dialog==='trial'?trial?.pans:!dialog&&!state.ended?state.pans:null
  const live=!prefs.muted&&channelOn('effects')&&!document.hidden
- for(let i=0;i<2;i++){
-  const q=live&&pans?.[i]
+ for(let i=0;i<channels.fire.length;i++){
+  const q=live&&pans?.[audioPan(i)]
   const level=q?.stage==='cooking'?(q.pair? .78:.62):q?.stage==='ready'&&!q.sample? .34:0
   if(heatLevel[i]===level)continue
   heatLevel[i]=level;mixLevel(channels.fire[i],level,.04)
@@ -5146,7 +5258,7 @@ function soundFx(key,side=-1,delay=0){
  const cue=side<0?key:key+side
  if(t-(cueClock[cue]??-1)<(key==='tick'? .06:.032))return
  cueClock[cue]=t
- const destination=channels.sides[side]||channels.fx
+ const destination=channels.sides[audioPan(side)]||channels.fx
  function shape(source,out,strength,duration,delay,attack=.004){
   const start=t+delay,end=start+duration,gain=bus(destination,0)
   gain.gain.setValueAtTime(.00001,start);gain.gain.linearRampToValueAtTime(strength,start+attack)
@@ -5374,8 +5486,10 @@ function frontPage(s){
  <div class="entryCard">
  <div class="brandSeal">${shopSeal()}</div>
  <h1>映然<em>食堂</em></h1>
- <div class="subtitle">巷口小炒店</div>
- <div class="startInfo">${first?icon('sun'):star(true)}${small}</div>
+ <button class="ownerTag" data-command="profile" aria-label="个人名片，修改昵称">${diner(0,'happy')}<span>${nickname||'填写昵称'}</span><small>${nickLocalOnly?'本次有效':'编辑 ›'}</small></button>
+ ${progression()&&!s.review&&!s.replay&&!s.legacyFailed&&!unreadable?
+   `<button class="startInfo quickDays" data-command="selectDay">${star(true)}主线选关 · ${progression()}/30 天　›</button>`:
+   `<div class="startInfo">${first?icon('sun'):star(true)}${small}</div>`}
  <button class="action main enter" data-command="enter">${unreadable?'检查存档':first?'开始经营':s.ended?'继续经营':s.opening?'进店准备':'继续营业'}${earIcon('play')}</button>
  <div class="entryTools"><button data-command="trial">${gearArt(3)}新手教程</button><button data-command="passport">${icon('book')}成长手账</button><button data-command="sound" aria-label="声音设置" title="声音设置">${earIcon('music')}</button></div>
  </div></div>
@@ -5452,6 +5566,7 @@ function drawLevels(){
 function audioCommand(key){
  if(key==='enter'){
   if(unreadable){panel('saves');return true}
+  if(!nickname){openProfile(true);return true}
   soundFx('opening');panel(state.play&&!state.ended&&!state.intermission?'pause':homePanel());return true
  }
  if(key==='door'){save();panel('entrance');return true}
@@ -5507,9 +5622,11 @@ function fit(){
  const w=Math.max(1,Math.floor(width-left-padding('right')))
  const h=Math.max(1,Math.floor(height-top-padding('bottom')))
  const vertical=h>w,coarse=matchMedia('(pointer:coarse)').matches
- const fluid=vertical||w<1152||h<710||coarse&&(w/h<1.48||w/h>1.8)
+ const triple=state.pans.length===3
+ const fluid=triple||vertical||w<1152||h<710||coarse&&(w/h<1.48||w/h>1.8)
  const old=layout
- layout={w,h,vertical,fluid}
+ layout={w,h,vertical,fluid,triple}
+ root.classList.toggle('triple',triple)
  if(old&&(old.w!==w||old.h!==h||old.fluid!==fluid)){
   if(hand)blockClick=true
   resetHand()
@@ -5530,7 +5647,7 @@ function fit(){
   const shelf=Math.round(vertical?clamp(107,h*.216,w*.59):clamp(49,h*.178,w*.15))
   const sauces=vertical?Math.round(clamp(53,h*.093,110)):0
   const work=h-head-note-shelf-sauces
-  const stove=Math.round(vertical?clamp(112,w*.495,work*.48):work*.536)
+  const stove=Math.round(vertical?clamp(112,w*(triple ? .41:.495),work*.48):work*.536)
   const dining=work-stove
   const horizontalDiners=!vertical||w/h>.83&&w>=630
   const gutter=clamp(4,6*size,12)
@@ -5539,7 +5656,8 @@ function fit(){
   const order=horizontalDiners?Math.min(room*.55,Math.max(w>=720?149:110,dining*1.04)):room
   const status=clamp(29,stove*.22,52)
   const centre=clamp(110,w*.205,270)
-  const pan=vertical?(w-3*gutter)/2:(w-centre-4*gutter)/2
+  const pan=triple?(w-(vertical?0:centre+gutter)-4*gutter)/3:
+    vertical?(w-3*gutter)/2:(w-centre-4*gutter)/2
   const artW=Math.min(pan,(stove-status-gutter)*531/251)
   root.classList.toggle('twoBars',dualBar)
   root.classList.toggle('sideBySide',horizontalDiners)
@@ -5590,8 +5708,8 @@ $('spices').innerHTML=Object.keys(flavors).map(key=>`<button id="spice-${key}" c
 $('book').innerHTML=icon('book')+'菜谱'
 $('pause').innerHTML=icon('pause')
 $('guests').innerHTML=times(3,i=>`<button class="visitor" id="v${i}" data-seat="${i}" style="left:${33+415*i}px"></button>`)
-$('stoves').innerHTML=times(2,i=>`<button class="wok" id="w${i}" data-pan="${i}" style="left:${64+622*i}px"></button>`)
-$('stoves').insertAdjacentHTML('beforeend',times(2,i=>
+$('stoves').innerHTML=times(3,i=>`<button class="wok" id="w${i}" data-pan="${i}" style="left:${64+622*i}px"></button>`)
+$('stoves').insertAdjacentHTML('beforeend',times(3,i=>
  `<button hidden class="batch" id="batch${i}" data-batch="${i}" style="left:${244+622*i}px"></button>`+
  times(2,n=>`<button hidden class="part" id="portion${i}${n}" data-pan="${i}" data-part="${n}" style="left:${143+622*i+n*190}px"></button>`)))
 $('bins').innerHTML=Object.keys(labels).map(k=>`<button class="bin" data-item="${k}" id="${k}"><span class="raw">${picture(k)}</span><b>${labels[k]}</b></button>`).join('')
@@ -5619,7 +5737,7 @@ function renderParts(s,i){
  btn.hidden=!(canDouble(s,i)||q.pair&&q.stage==='cooking')
  if(!btn.hidden){
   btn.disabled=!!q.pair
-  setText(btn,q.pair?'双份合炒中':'做双份 +1.5秒')
+  setText(btn,q.pair?'合炒中':layout.triple?'双份 +1.5秒':'做双份 +1.5秒')
  }
  for(let n=0;n<2;n++){
   const b=$('portion'+i+n),part=partFor(q,n)
@@ -5650,7 +5768,7 @@ function linkedLabel(s,o){
  if(s.day===3&&o.uid===0)return '白桃 · 尝新菜'
  if(!o.paired)return ''
  const p=s.pans.findIndex(q=>q.pair?.includes(o.uid))
- return p<0?'招牌 · '+names[o.kind]:(p?'右':'左')+'锅 · '+names[o.kind]
+ return p<0?'招牌 · '+names[o.kind]:panName(s,p)+' · '+names[o.kind]
 }
 function dayFlash(s){
  if(s.mode==='practice')return practiceHint(s)
@@ -5673,7 +5791,7 @@ function dayFlash(s){
  if(canDouble(s,0)||canDouble(s,1))return '两人点了同一道招牌！点「做双份」合炒，或用另一口锅分开做。'
  if(s.pans.some(q=>q.pair&&q.stage==='cooking'))return '双份一起炒，出锅后分成两盘，再分别加调料。'
  if(s.day===4&&!s.play)return s.knowsCat?'今天炒番茄和鸡蛋！点小橘的气泡查看老样子，开炒后可点「做双份」。':'今天炒番茄和鸡蛋！开炒后点「做双份」，两份分开调味。'
- if(!s.mode&&s.day===6&&!s.play)return '长桌开席！相邻两份在 12 秒内送到，连续上菜 3 份。'
+ if(!s.mode&&s.day===6&&!s.play)return '长桌开席！相邻两份在 17 秒内送到，连续上菜 3 份。'
  if(s.day===5&&!s.play)return '小狐在最右边等餐。'+foxTime(s)+' 秒内给他上菜能拿特别小费。'
  if(s.day===3&&!s.play)return '土豆 ＋ 鸡蛋摊张饼。熟了 '+perfectTime(s)+' 秒内点锅，保住好火候！'
  if(s.day===2&&!s.play)return '先炒一份青椒炒饭，再给另一锅放青椒和猪肉。'
@@ -5691,7 +5809,7 @@ function dayFlash(s){
 }
 function practiceHint(s){
  if(s.node&&!s.season&&!s.pans.some(q=>q.stage==='burnt'||q.stage==='ready'))return serial('practice',s.node)+'　·　加'+flavors[courseTaste(s.node)].name+'　·　'+lessonSkill(s.node)[1]+'，完成后点试味'
- if(s.season)return '点左锅或右锅，加'+flavors[s.season].name+'调味。调料随时能换。'
+ if(s.season)return '点要调味的锅，加'+flavors[s.season].name+'调味。调料随时能换。'
  if(s.pans.some(q=>q.stage==='ready'))return '熟了！现在点锅装盘，或按上方的试味按钮。装盘后不会再糊。'
  if(s.pans.some(q=>q.stage==='burnt'))return '点糊锅清理。菜熟后 2.5 秒内装盘或试味，就是好火候。'
  const q=s.pans.find(p=>p.stage==='plate')||s.pans.find(p=>p.stage==='cooking')
@@ -5711,7 +5829,7 @@ function coach(s){
  const current=s.focus>=0?s.focus:s.pans.find(canSeason)?.recipe??last?.recipe
  const d=dishes[current],mask=album.notes[current]
  refresh($('targetDish'),[s.focus,current,mask,s.node].join(),()=>`<span class="studyCap">${s.node?'第 '+s.node+' 课 · 加'+flavors[courseTaste(s.node)].name:(s.focus<0?'自由搭配':'专项练习')+' · 点此换菜'}</span>`+
-  (d?`<div>${picture(d.id,true)}<span><b>${d.name}</b><small>${d.pair.map(k=>labels[k]).join(' ＋ ')}</small><small>${d.taste.map((k,n)=>(mask&(1<<n)?'✓':'')+flavors[k].name).join(' / ')}　${d.sec} 秒</small></span></div>`:
+  (d?`<div>${picture(d.id,true)}<span><b>${d.name}</b><small>${d.pair.map(k=>labels[k]).join(' ＋ ')}</small><small>${d.taste.map((k,n)=>(mask&(1<<n)?'✓':'')+flavors[k].name).join(' / ')}　${cookRange(s,d)} 秒</small></span></div>`:
   `<div>${modeArt('practice')}<span><b>从哪道练起？</b><small>6 种食材 · 15 道菜</small><small>选菜或直接下锅</small></span></div>`))
  refresh($('lastTaste'),[s.served,s.node,last?.recipe,last?.flavor,last?.perfect,last?.delay].join(),()=>`<span class="studyCap">${last?'上一次试味':'火候笔记'}</span>`+
    (s.node?`<b>${lessonSkill(s.node)[0]}</b><small>${lessonSkill(s.node)[1]}</small><small>熟后 2.5 秒内装盘，拿火候星</small>`:last?`<b>${dishes[last.recipe].name} · ${flavors[last.flavor].name}</b><small>熟后 ${last.delay.toFixed(1)} 秒出锅　${last.perfect?'好火候！':'还可以再快些'}</small>
@@ -5720,7 +5838,7 @@ function coach(s){
  s.pans.forEach((p,i)=>{
   const b=$('try'+i)
   b.disabled=!['ready','plate'].includes(p.stage)
-  setText(b,(i?'右':'左')+'锅 · '+({one:'等待配菜',empty:'待下锅',cooking:'翻炒中',ready:'马上试味',plate:'试味',burnt:'请清锅'})[p.stage])
+  setText(b,panName(s,i)+' · '+({one:'等待配菜',empty:'待下锅',cooking:'翻炒中',ready:'马上试味',plate:'试味',burnt:'请清锅'})[p.stage])
  })
 }
 function modeBadges(s){
@@ -5788,7 +5906,7 @@ function visitor(s,i){
  const match=wait&&served?.recipe===o.recipe&&(served.parts?served.parts.some(a=>a?.uid===o.uid&&a.flavor===o.flavor):served.flavor===o.flavor)
  b.className='visitor '+o.status+(hurry?' needy':'')+(match?' target':'')+(vip?' vip':'')
  b.setAttribute('aria-label',wait?`${vip?vip.name:'客人'}点了${d.name}，加${flavors[o.flavor].name}`:'客人离席')
- refresh(b,[o.kind,o.recipe,o.flavor,o.status,mood,o.bonus,link,o.hidden,s.mode,s.eventId].join(':'),()=>{
+ refresh(b,[o.uid,o.kind,o.recipe,o.flavor,o.status,mood,o.bonus,link,o.hidden,s.mode,s.eventId].join(':'),()=>{
   b.style.setProperty('--vip',vip?.color||brown)
   return `<span class="diner">${diner(o.kind,mood)}</span>${vip?'<span class="vipLabel"></span>':link?'<span class="vipLabel linked">'+link+'</span>':''}<span class="order">${wait?o.hidden?`<b class="usual">老样子</b><span class="usualFish">${picture(d.id,true)}</span><span class="reveal">点我看口味</span><span class="patience"><i></i></span>`:`<b>${d.name}</b><span class="dish">${picture(d.id,true)}</span><span class="recipe">${d.pair.map(k=>labels[k]).join(' + ')}</span>${tag(o.flavor,'加'+flavors[o.flavor].name)}<span class="patience"><i></i></span>`:o.status==='happy'?o.bonus?s.mode==='rush'?'心愿达成！':'小费 +'+o.bonus:'好吃！':'先走啦'}</span>`
  })
@@ -5809,14 +5927,14 @@ function renderWok(s,i){
  renderParts(s,i)
  const hot=kind==='cooking'||kind==='ready'
  const focus=s.active===i&&s.plate<0&&(kind==='empty'||kind==='one')
- const chosen=s.plate===i,side=i?'右锅':'左锅'
+ const chosen=s.plate===i,side=panName(s,i)
  const seasoning=s.season&&canSeason(q)
  const order=orderFor(s,q)
  const adjust=order&&picked(q).flavor!==order.flavor&&!(pairing(s,q).length===2&&!q.parts&&!q.flavor)
  const status=q.parts?(s.season?'点盘子加'+flavors[s.season].name:adjust?'分别调味':'点客人上菜'):seasoning?'加'+flavors[s.season].name+'到'+side:{
   empty:focus?side+' · 点食材':'点我用'+side,
   one:focus?labels[q.first]+' ＋ ？':'切到'+side,
-  cooking:q.turn?'正在翻炒':'点一下颠锅',
+  cooking:(q.turn?'翻炒 ':'颠锅 ')+Math.ceil(q.duration-q.time)+'秒',
   ready:q.sample?'点锅出菜':q.time<=perfectTime(s)?'正好！点锅出菜':s.mode==='calm'?'保温中 · 点锅出菜':'快出锅！',
   burnt:'糊啦 · 点锅清理',plate:s.mode==='practice'?'点盘子试味':orphan(s,q)?'没订单 · 收起':adjust?'请加'+flavors[order.flavor].name:chosen?'点客人上菜':'点我上菜'
  }[kind]
@@ -5859,13 +5977,14 @@ function hint(s){
  if(s.pans.some(q=>q.stage==='cooking'&&!q.turn))return '点炒锅颠一下，熟得更快还能多赚 '+tossTip(s)+' 金币'
  if(s.orders.some(o=>o?.status==='wait'&&o.kind===7&&!o.tea)&&s.tea===0)return '招财猫想喝茶，点茶壶添茶就有额外小费！'
  if(s.chain>1)return `连续上菜 ${s.chain} 次　·　${Math.ceil(s.chainTime)} 秒内再上一道，继续赚小费！`
- if(s.pans.every(q=>q.stage==='cooking'))return '两口锅一起炒，留意火候，熟了记得点锅装盘'
+ if(s.pans.every(q=>q.stage==='cooking'))return '多锅同炒，留意火候，熟了记得点锅装盘'
  if(s.pans.some(q=>q.stage==='plate'))return '菜已装盘，点盘子端给客人'
  if(s.orders.some(o=>o&&o.life/o.wait<.38)&&s.tea===0)return '客人有点着急啦，点茶壶给大家添茶'
- return '按订单点两样食材下锅，配齐就开炒。两口锅可以一起用哦！'
+ return '按订单点两样食材下锅，配齐就开炒。可以同时开几口锅。'
 }
 function render(){
  const s=state
+ if(layout.triple!==(s.pans.length===3))fit()
  updateKitchen(previewId>=0?previewId:s.theme)
  for(const k in flavors){
   const b=$('spice-'+k)
@@ -5877,8 +5996,8 @@ function render(){
  const q=s.pans[s.active]
  for(const k in labels)$(k).classList.toggle('good',!s.hard&&s.mode!=='rush'&&s.plate<0&&k!==q.first&&(s.mode==='practice'&&s.focus>=0?['empty','one'].includes(q.stage)&&dishes[s.focus].pair.includes(k):q.stage==='one'&&dishes.some((d,n)=>known(s,n)&&d.pair.includes(k)&&d.pair.includes(q.first))))
  $('tea').disabled=s.mode==='practice'?s.pans.every(q=>q.stage==='empty'):!s.play||s.tea>0||s.rescue
- $('tea').setAttribute('aria-label',s.mode==='practice'?'清空两口锅':'给所有客人添茶')
- setText($('teaLabel'),s.mode==='practice'?'清空\n两口锅':s.tea>0?'沏茶\n'+Math.ceil(s.tea)+' 秒':s.mode==='calm'?'添茶':'添茶\n＋'+teaLife(s)+'秒')
+ $('tea').setAttribute('aria-label',s.mode==='practice'?'清空全部锅':'给所有客人添茶')
+ setText($('teaLabel'),s.mode==='practice'?'清空\n三口锅':s.tea>0?'沏茶\n'+Math.ceil(s.tea)+' 秒':s.mode==='calm'?'添茶':'添茶\n＋'+teaLife(s)+'秒')
  refreshSlip(s)
  showLesson(s)
  fitHint()
@@ -5913,7 +6032,7 @@ function dispatch(action){
     if(event.chain)delivered=event
     burst(action.seat===undefined?640:214+415*action.seat,190)
    }
-   if(event.type==='done')burst(event.i===0?327:951,595,5)
+   if(event.type==='done')burst(panCenter(state,event.i),595,5)
   }
  }
  if(action.type==='wok'&&prior==='ready'&&wok.stage==='plate')soundFx('plate',action.i)
@@ -5982,14 +6101,14 @@ function morning(s){
  const cards=(choice?data.choices:[s.sign]).map((n,k)=>{
   const d=dishes[n],active=n===s.sign
   const title=n===fresh?'新菜解锁':s.day<=2?'今日推荐':!choice?'今日招牌':active?'✓ 今日招牌':k?'慢火招牌':'快手招牌'
-  const content=`${picture(d.id,true)}<div><small>${title}</small><strong>${d.name}</strong><small>${choice?'':d.pair.map(key=>labels[key]).join(' ＋ ')+'　'}${Number(durationOf(s,d).toFixed(1))} 秒 · ${d.price} 金币</small></div>`
+  const content=`${picture(d.id,true)}<div><small>${title}</small><strong>${d.name}</strong><small>${choice?'':d.pair.map(key=>labels[key]).join(' ＋ ')+'　'}${cookRange(s,d)} 秒 · ${d.price} 金币</small></div>`
   return choice?`<button class="dishCard ${active?'chosen':''}" aria-pressed="${active}" data-command="sign${n}">${content}</button>`:`<div class="dishCard">${content}</div>`
  }).join('')
  const usual=[4,10,16,22,28].includes(s.day)&&!s.orders[0].hidden
  const caption=usual?'“今天想吃'+dishes[s.orders[0].recipe].name+'，加'+flavors[s.orders[0].flavor].name+'。麻烦你啦！”':data.quote
  const arc=arcOf(s.day),desc=s.replay?'补星 · 不重复入账':chapterTitles[arc]+'　/　'+arcs[arc]
- const info=s.day===23?'第二拨上招牌':s.day>=4?'招牌可合炒':'照气泡做菜'
- const guide=s.day===16?data.guide.replace('15 秒',foxTime(s)+' 秒'):data.guide
+ const info=s.day===thirdDay?'新灶到店 · 三锅同炒':s.day===23?'第二拨上招牌':s.day>=4?'招牌可合炒':'照气泡做菜'
+ const guide=s.day===16?data.guide.replace('20 秒',foxTime(s)+' 秒'):data.guide
  return `<div class="topline"><strong>${desc}${album.past?' · 原店 '+album.past+' 天':''}</strong><span>${totalStars()} / 90 星　·　${s.money} 金币</span></div>
  <div class="side"><div class="story"><div class="portrait">${diner(data.face,'happy')}</div><b>${names[data.face]}</b><p>${caption}</p></div>
  <div class="brief"><h2>第 ${s.day} 天 · ${data.title}</h2><div class="tiny">${s.target} 位客人　·　送出 ${threshold(s)} 份过关　·　${info}</div>
@@ -5999,11 +6118,11 @@ function morning(s){
  ${jobLink(s)}
  ${levelTabs(s)}
  ${s.notice?`<p class="warning">${s.notice}</p>`:''}
- <div class="actions">${s.replay?button('leaveReplay','返回手账'):button('passport','成长手账')+button('equipment','逛小店')+(mayVisit()?button('modes','换玩法'):'')}${button('begin',s.replay?'开始补星':choice?'挂招牌开店':'开门迎客',true)}</div>`
+ <div class="actions">${s.replay?button('leaveReplay',replayFrom==='selectDay'?'返回选关':'返回手账'):button('passport','成长手账')+button('equipment','逛小店')+(mayVisit()?button('modes','换玩法'):'')}${button('begin',s.replay?'开始补星':choice?'挂招牌开店':'开门迎客',true)}</div>`
 }
 function opens(day){
  const next=dishes.find((_,i)=>i>=10&&unlockAt(i)===day+1)
- return [day%6===0&&day<=24?'新摆设上架':'',day%10===0?'节庆招牌上架':'',next?'明日新菜 · '+next.name:'',day===14?'明日解锁同桌单':'',day===30?'四种玩法与主线挑战已开放':''].filter(Boolean).join('　·　')
+ return [day+1===thirdDay?'明日解锁第三口锅':'',day%6===0&&day<=24?'新摆设上架':'',day%10===0?'节庆招牌上架':'',next?'明日新菜 · '+next.name:'',day===14?'明日解锁同桌单':'',day===30?'四种玩法与主线挑战已开放':''].filter(Boolean).join('　·　')
 }
 function report(s){
  const mask=grade(s).mask,passed=s.paid,arc=arcOf(s.day)
@@ -6014,8 +6133,8 @@ function report(s){
  ]
  const finish=s.day===30,finalDay=closing(s.day)
  const buttons=!passed?button('retry','原单重试')+button('rescue',`补 ${threshold(s)-s.served} 份餐`,true):
-  s.replay?button('leaveReplay','返回手账',true):
-  button('equipment','逛小店')+button('passport','成长手账')+(finish?button('finale','团圆合影'):finalDay?button('letter','读'+names[arc]+'的信'):'')+
+  s.replay?button('leaveReplay',replayFrom==='selectDay'?'返回选关':'返回手账',true):
+  button('equipment','逛小店')+button('passport','成长手账')+button('selectDay','主线选关')+(finish?button('finale','团圆合影'):finalDay?button('letter','读'+names[arc]+'的信'):'')+
   (finish?button('modes','选择通关玩法',true):button('next','准备第 '+(s.day+1)+' 天',true))
  const title=passed?s.replay?'补星完成 · 新增 '+countStars(s.newMask||0)+' 星':finalDay?chapterTitles[arc]+'完成 · '+arcs[arc]:'打烊啦':'还有客人没吃上饭'
  const text=!passed?'原单重试会放弃本次收入。也可以不限时补餐，保住已赚的金币，只拿开张星。':
@@ -6031,11 +6150,23 @@ function report(s){
  <p>${text}</p>${earned?`<button class="newGift" data-command="${keepsakes.length?'treasures':opens(s.day).includes('上架')?'items':opens(s.day).includes('新菜')?'stamps':'diary'}">${star(true)}${earned}　›</button>`:''}
  <div class="actions">${buttons}${!passed&&s.replay?button('leaveReplay','退出补星'):''}</div>`
 }
+function dayPicker(s){
+ const grid=album.stars.map((mask,i)=>{
+  const n=i+1,done=allowReplay(s,n),count=countStars(mask)
+  const label=done?count+' 星，'+(count===3?'重温':'补星'):'未过关'
+  return `<button class="levelCell ${count===3?'gold':''}" data-command="again${n}" aria-label="第${n}天 ${chapter[n].title}，${label}" title="${chapter[n].title}" ${done?'':'disabled'}>
+    <b>${n}</b>${done?stars(mask):'<small>未过关</small>'}</button>`
+ }).join('')
+ return `<div class="topline"><strong>主线选关</strong><span>${progression()} / 30 天　·　${totalStars()} / 90 星</span></div>
+ <div class="levelGrid">${grid}</div>
+ <p class="tiny">点已过关的日期，重温或补星。当前进度会保留，营业收入不重复发放。</p>
+ <div class="actions">${button('diary','故事手账')}${button('backPicker','返回',true)}</div>`
+}
 function journal(s){
  const start=bookPage*6
  const titles=arcs.map((_,i)=>`<button class="${bookPage===i?'selected':''}" data-command="arc-${i}">${diner(i,'happy')}<span>${chapterTitles[i]}<small>${album.stars.slice(i*6,i*6+6).reduce((v,n)=>v+countStars(n),0)} / 18 星</small></span></button>`).join('')
  const tiles=range(6).map(n=>{
-  const i=start+n,info=chapter[i+1],mask=album.stars[i],can=!!mask&&!s.replay&&!s.review&&(s.opening||s.paid)&&!!album.plans[i]
+  const i=start+n,info=chapter[i+1],mask=album.stars[i],can=allowReplay(s,i+1)
   const current=i+1===s.day&&!s.mode
   const text=can?mask===7?'重温':'补星':mask?'已完成':current?'今日':'未开启'
   const icon=closing(i+1)?keepsakeArt(bookPage,mask===7):picture(dishes[album.plans[i]?.sign??info.focus].id,true)
@@ -6047,8 +6178,8 @@ function journal(s){
  return `<div class="topline"><strong>三十天手账　/　${arcs[bookPage]}</strong>${button('passport','手账总览')}<span>主线 ${progression()} / 30 天　·　${totalStars()} / 90 星</span></div>
  <div class="arcNav">${titles}</div><div class="days">${tiles}</div>
  <div class="track">${[30,60,90].map((k,i)=>`<button data-command="treasures" class="${totalStars()>=k?'won':''}">${keepsakeArt(i+5)}<span>${k} 星 · ${gifts[i+5]}<small>${totalStars()>=k?'已获得':'还差 '+(k-totalStars())+' 星'}</small></span></button>`).join('')}</div>
- <p class="tiny">${s.opening||s.paid?'点已完成的日子可补星。':'开店前或打烊后可补星。'}送达六成订单就能过关，完成心愿再得一星，全送达且不糊锅拿满堂星。</p>
- <div class="actions">${button('wall','便笺墙')}${button('treasures','奖励收藏')}${button('stamps','菜章册')}${foot}${button('home',s.opening?'回到准备':s.ended?'回到账单':'回到灶台',!foot)}</div>`
+ <p class="tiny">点已完成的日子可补星。送达六成订单就能过关，完成心愿再得一星，全送达且不糊锅拿满堂星。</p>
+ <div class="actions">${!s.review&&!s.replay&&!s.legacyFailed&&progression()?button('selectDay','主线选关'):''}${button('wall','便笺墙')}${button('treasures','奖励收藏')}${button('stamps','菜章册')}${foot}${button('home',s.opening?'回到准备':s.ended?'回到账单':'回到灶台',!foot)}</div>`
 }
 const mailText=[
  ['给灶台后面的你','第一天，我闻见了番茄和鸡蛋的香味。今天搬凳子，才发现巷子里这么多人都认识你了。我刻了一块木牌，挂上吧。','还记得那口冒热气的锅吗？我想下次来，坐在离灶台最近的位置，尝一口番茄炒蛋。'],
@@ -6073,7 +6204,7 @@ function storyWall(s,final){
  ${wallNotes()}
  ${final&&storyDone(s)?jobLink(s):''}
  ${final?`<div class="finalPrize">${totalStars()===90?'九十星全满！金色围裙与满星金匾已收入收藏。':'故事已通关，四种玩法与挑战难度已解锁。点纪念品读信。'}</div>`:''}
- <div class="actions">${button('passport','成长手账')}${button('treasures','奖励收藏')}${!final&&complete()?button('finale','看合影'):''}${!s.archived?button('home',storyDone(s)?'看账单':'返回'):''}${final&&mayVisit()?button('modes','选择通关玩法',true):''}</div>`
+ <div class="actions">${button('passport','成长手账')}${button('treasures','奖励收藏')}${!final&&complete()?button('finale','看合影'):''}${!s.archived?button('home',storyDone(s)?'看账单':'返回'):''}${final&&mayVisit()?button('selectDay','主线选关')+button('modes','选择通关玩法',true):''}</div>`
 }
 function treasures(s){
  return `<div class="topline"><strong>映然珍藏　/　招牌挂件</strong>${totalStars()} / 90 星　·　菜章 ${stamps()} / 15</div>
@@ -6479,7 +6610,7 @@ function campaignBook(s,collect){
   const mask=album.cuisine[i],locked=unlockAt(i)>limit&&!collect
   return `<div class="catalogItem ${mask===7?'stamped':''} ${locked?'sealed':''}">${picture(d.id,true)}<span><b>${d.name}</b>
   <small>${d.pair.map(k=>labels[k]).join(' ＋ ')}</small><em>${locked?'第 '+unlockAt(i)+' 天学会':d.taste.map((k,n)=>(mask&(1<<n)?'✓':'')+flavors[k].name).join(' / ')}</em></span>
-  <span class="menuMeta">${collect?stars(mask):d.price+' 金币'}<small>${collect?mask===7?'已盖章':mask&4?'好火候':'待练火候':Number(durationOf(s,d).toFixed(1))+' 秒'}</small></span></div>`
+  <span class="menuMeta">${collect?stars(mask):d.price+' 金币'}<small>${collect?mask===7?'已盖章':mask&4?'好火候':'待练火候':cookRange(s,d)+' 秒'}</small></span></div>`
  }).join('')
  return `<div class="topline"><strong>映然 · ${collect?'营业菜章册':'巷口菜谱'}</strong>${subtitle}</div><div class="catalog">${rows}</div>
  <p>${collect?stamps()===15?'十五枚菜章集齐，亲笔招牌已解锁！':'两种口味都成功上过桌，再有一次好火候，就能盖章。集齐 15 枚送亲笔招牌。':'点两样食材开炒，拖调料入锅。熟后 '+perfectTime(s)+' 秒内装盘算好火候。口味选错了可以改。'}</p>
@@ -6487,6 +6618,11 @@ function campaignBook(s,collect){
 }
 function campaignAction(key){
  const s=state
+ if(key==='selectDay'){
+  if(!s.review&&!s.replay&&!s.legacyFailed&&!unreadable){selectFrom=dialog;panel('selectDay')}
+  return true
+ }
+ if(key==='backPicker'){panel(selectFrom);return true}
  if(key==='diary'){bookPage=arcOf(s.mode?Math.max(1,progression()):Math.min(30,s.day));panel('diary');return true}
  if(key.startsWith('arc-')){bookPage=Number(key.slice(4));panel('diary');return true}
  if(key==='backStory'){campaignBack();return true}
@@ -6560,16 +6696,16 @@ function preparePage(s){
  const offerIds=drill(s)?[]:calm?[s.sign]:s.options
  const offers=offerIds.map(id=>{
   const d=dishes[id]
-  return `<button class="dishCard ${s.sign===id?'chosen':''}" ${s.review?'disabled':''} data-command="${calm?'chooseDish':'pick-'+id}">${picture(d.id,true)}<div><small>${s.review?'原单招牌':calm?'点此换招牌':s.sign===id?'✓ 今日招牌':'换这道招牌'}</small><strong>${d.name}</strong><small>${Number(durationOf(s,d).toFixed(1))} 秒 · ${d.price} 金币</small></div></button>`
+  return `<button class="dishCard ${s.sign===id?'chosen':''}" ${s.review?'disabled':''} data-command="${calm?'chooseDish':'pick-'+id}">${picture(d.id,true)}<div><small>${s.review?'原单招牌':calm?'点此换招牌':s.sign===id?'✓ 今日招牌':'换这道招牌'}</small><strong>${d.name}</strong><small>${cookRange(s,d)} 秒 · ${d.price} 金币</small></div></button>`
  }).join('')
  let art='',tag='',caption='',body=''
  if(lesson){
   const d=dishes[courseDish(n)]
   art=picture(d.id,true);tag=lessonSkill(n)[0];caption='试味 · '+flavors[courseTaste(n)].name
-  body=`<p class="ledger">${d.pair.map(k=>labels[k]).join(' ＋ ')}　·　${d.sec} 秒　·　加${flavors[courseTaste(n)].name}</p>
-   <p>${lessonSkill(n)[1]}。${n>=22?'第二口锅可以任意配菜，只试目标菜。':'做好后点试味，调料选错可以改。'}不限时，不花钱。</p>`
+  body=`<p class="ledger">${d.pair.map(k=>labels[k]).join(' ＋ ')}　·　${cookRange(s,d)} 秒　·　加${flavors[courseTaste(n)].name}</p>
+   <p>${lessonSkill(n)[1]}。${n>=22?'其余锅可以任意配菜，只试目标菜。':'做好后点试味，调料选错可以改。'}不限时，不花钱。</p>`
  }else if(race){
-  art=modeArt('rush');tag='双锅竞速';caption='已挑战 '+album.races+' 次'
+  art=modeArt('rush');tag='三锅竞速';caption='已挑战 '+album.races+' 次'
   body=`<p>第一样食材下锅开始计时。本场先做${dishes[s.sign].name}，${Math.ceil(s.plan[0].wait)} 秒内送到第一桌。配菜不亮提示。</p>
   <p class="ledger">本场最佳　${recordLine(album.routes.rush.best[n-1])}</p><p class="tiny">先比上菜数，平手比特别心愿，再比谁的末单更早。</p>`
  }else{
@@ -6632,7 +6768,7 @@ function advancedMenu(s,chooseSign=false){
   return `<${tagName} class="catalogItem ${active?'pinned':''}" data-command="${chooseSign?'pick-':'study-'}${i}">
   ${picture(d.id,true)}<span><b>${d.name}</b><small>${d.pair.map(k=>labels[k]).join(' ＋ ')}</small>
   <em>${d.taste.map((k,n)=>(train&&(album.notes[i]&(1<<n))?'✓':'')+flavors[k].name).join(' / ')}</em></span>
-  <span class="menuMeta">${train?stars(album.notes[i]):drill(s)?'':d.price+' 金币'}<small>${durationOf(s,d).toFixed(1)} 秒</small></span></${tagName}>`
+  <span class="menuMeta">${train?stars(album.notes[i]):drill(s)?'':d.price+' 金币'}<small>${cookRange(s,d)} 秒</small></span></${tagName}>`
  }).join('')
  return `<div class="topline"><strong>${title}</strong>${train?'已精通 '+completedNotes()+' / 15 道':'15 道家常菜　·　熟后 '+perfectTime(s)+' 秒内出锅为好火候'}</div>
  <div class="catalog">${rows}</div><p>${desc}</p><div class="actions">${train?button('study-free','自由搭配')+button('classes','选课程'):s.mode==='practice'&&!s.review?button('freeCook','改为自由试菜'):''}${button('home',chooseSign?'回到准备':'回到灶台',true)}</div>`
@@ -6662,7 +6798,7 @@ function handbook(s){
  return `<div class="lobbyHead"><h2>映然<span>成长手账</span></h2><div>${star(true)}${allStars()} / 450 <small>完成 ${completed} / 150 项</small></div></div>
  ${hallEntries(s,false)}
  <div class="pathList">${entries}</div>
- <div class="actions">${button('saves','存档迁移')}${button('badges','番外挂件')}${mayVisit()?button('modes','切换玩法'):''}${button('home',s.ended?'回到账单':s.opening?'回到准备':'回到灶台',true)}</div>`
+ <div class="actions">${button('profile','我的名片')}${button('saves','存档迁移')}${button('badges','番外挂件')}${mayVisit()?button('modes','切换玩法'):''}${button('home',s.ended?'回到账单':s.opening?'回到准备':'回到灶台',true)}</div>`
 }
 function pathPage(){
  const m=shelfMode,record=album.routes[m],live=liveRun(m)
@@ -6797,7 +6933,7 @@ function settlement(s,final){
   {stage:stage+(prefix?' · '+prefix:''),title,mask,metrics}
  const caption=result.metrics.map(([k,v,u])=>k+' '+v+u).join(' · ')
  const line=result.stage+'「'+result.title+'」'+(final?' '+totalStars()+'/90 星':' '+countStars(mask)+'/3 星')
- return {...result,dish,stats,line,caption,text:'我在《映然》开了一家巷口小炒店！\n'+line+'\n'+caption+'\n累计 '+stats.stars+' 星，解锁 '+stats.badges+' 枚成就。来比比谁的手艺好！'}
+ return {...result,dish,stats,line,caption,text:(nickname||'我')+'在《映然》开了一家巷口小炒店！\n'+line+'\n'+caption+'\n累计 '+stats.stars+' 星，解锁 '+stats.badges+' 枚成就。来比比谁的手艺好！'}
 }
 function cardPainting(t){
  const put=(art,x,y,w,h)=>art.replace('width="100%" height="100%"','x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"')
@@ -6816,7 +6952,7 @@ function cardPainting(t){
   }).join('')
  const worn=wornHonor()
  const stamp=(worn?put(medalArt(worn.id),72,786,110,116):put(shopSeal(),65,799,129,87))+type(413,832,30,'累计 '+t.stats.stars+' 星   ·   '+t.stats.badges+' 枚成就',green)+
-  type(413,876,26,worn?'我的徽章 · '+worn.name:'来映然开店，比比谁的手艺好！',warm)
+  type(413,876,24,nickname?'掌柜 · '+nickname:worn?'我的徽章 · '+worn.name:'来映然开店，比比谁的手艺好！',warm)
  const body=trim+rect(0,0,720,960,0,'#703927')+put(shop,0,0,720,462)+rect(0,413,720,547,0,'url(#paperWash)')+
   rect(15,16,690,928,25,'none',brown,7)+rect(20,21,680,918,21,'none','#ffce74',5)+
   ribbon+type(360,518,Math.min(57,Math.floor(564/t.title.length)),t.title,warm,'font-family="STKaiti,KaiTi,Microsoft YaHei,sans-serif"')+
@@ -6825,7 +6961,7 @@ function cardPainting(t){
  return svg('720 960',body,'width="1080" height="1440" font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif"')
 }
 
-let cardFrom='',inviteFrom='',inviteName='',previewFrom='',card=null
+let cardFrom='',inviteFrom='',inviteDraft=null,previewFrom='',card=null
 const canSend=()=>typeof navigator.share==='function'
 function postNote(note){
  const node=$('postNote')
@@ -6927,13 +7063,8 @@ function openLetter(text,from){
  return true
 }
 function makeInvite(action){
- const field=$('hostName'),tag=nameTag(field.value)
- if(field.value.trim()&&(!tag||tag==='我'||tag!==field.value.trim())){
-  postNote('请用汉字、字母或数字取昵称，不能只写“我”。')
-  field.focus();return
- }
- inviteName=tag
- const row={tag:tag||'巷口掌柜',...friendStats(album,state)}
+ if(!rememberName($('hostName')))return
+ const row={tag:nickname,...friendStats(album,state)}
  if(!validRival(row)){postNote('成绩暂时无法读取，请重新打开游戏再试。');return}
  const code=inviteCode(row),link=gameLink(code)
  const text=row.tag+' 邀你来《映然》开店！'+(row.stars?'我已攒了 '+row.stars+' 颗星，来比比吧！':'一起从第一天开张吧！')+
@@ -6959,12 +7090,12 @@ function invitePage(){
  const online=!!gameLink(''),row=friendStats(album,state)
  return '<div class="postTitle">'+letterIcon+'<h2>邀请好友</h2>'+button('redeem','填口令')+'</div>'+
   '<div class="postLetter"><div class="postPet">'+diner(1,'happy')+'</div><div>'+
-  '<label class="hostLabel">署名<input id="hostName" maxlength="10" value="'+inviteName+'" placeholder="巷口掌柜" autocomplete="off"></label>'+
+  '<label class="hostLabel">昵称<input id="hostName" maxlength="10" value="'+nickname+'" placeholder="输入你的昵称" autocomplete="off"></label>'+
   publicScores(row)+'</div></div>'+
   '<p>'+(online?'好友打开链接就能玩，也可以保存游戏文件。':'新玩家用浏览器打开邀请文件就能玩。<br>已有游戏，点「填口令」粘贴邀请。')+'</p>'+
   '<div class="sendMenu"><div class="postButtons">'+button('saveInvite','保存邀请文件',!online)+button('copyInvite',online?'复制邀请链接':'复制邀请口令',online)+
   (canSend()?button('sendInvite',online?'分享链接':'分享口令'):'')+'</div>'+
-  postStatus('只分享署名和榜单成绩，不带存档。')+
+  postStatus('邀请会记住昵称，只分享昵称和成绩。')+
   button('postBack','返回')+'</div>'
 }
 function redeemPage(){
@@ -6983,16 +7114,23 @@ function receivedPage(t){
   '<p id="tagNote" role="status">只在本机比较，不影响开店进度。同名好友会更新成绩。</p>'+
   '<div class="postButtons">'+button('postBack',previewFrom==='entrance'?'先去开店':'暂不加入')+button('joinRival','加入好友榜',true)+'</div>'
 }
-const postScreens={showCard:()=>postcardView(card),invite:invitePage,redeem:redeemPage,received:()=>receivedPage(candidate)}
+const postScreens={profile:profilePage,showCard:()=>postcardView(card),invite:invitePage,redeem:redeemPage,received:()=>receivedPage(candidate)}
 function postCommand(key){
- if(key==='showCard'){
+ if(key==='profile'){openProfile(false)}
+ else if(dialog==='profile'&&(key==='keepName'||key==='profileInvite')){
+  if(!rememberName($('chefNick')))return true
+  if(key==='profileInvite'){inviteDraft=null;inviteFrom='profile';panel('invite')}
+  else if(profileStart)audioCommand('enter')
+  else panel(profileFrom)
+ }else if(key==='showCard'){
   cardFrom=dialog
   card=settlement(state,dialog==='finale')
   panel('showCard')
  }else if(key==='invite'){
-  inviteFrom=dialog;panel('invite')
+  inviteDraft=null;inviteFrom=dialog;panel('invite')
  }else if(key==='postBack'){
-  if(dialog==='received'){
+  if(dialog==='profile')panel(profileFrom)
+  else if(dialog==='received'){
    candidate=null;panel(previewFrom)
   }else panel(dialog==='redeem'?'invite':dialog==='invite'?inviteFrom:cardFrom)
  }else if(dialog==='showCard'){
@@ -7001,7 +7139,7 @@ function postCommand(key){
   else if(key==='saveCard'&&card.png)downloadPost(card.png,name)
   else if(key==='sendCard')sendPost(card.text,card.png,name)
  }else if(dialog==='invite'){
-  if(key==='redeem'){inviteName=nameTag($('hostName').value);panel('redeem')}
+  if(key==='redeem'){inviteDraft=$('hostName').value;panel('redeem')}
   else if(['copyInvite','sendInvite','saveInvite'].includes(key))makeInvite(key)
  }else if(dialog==='redeem'){
   if(!openLetter(key==='readBundled'?linkCode()||packedCode:$('letterText').value,'redeem'))postNote('没有读到有效邀请，请复制完整口令再试。')
@@ -7367,6 +7505,10 @@ function panel(name){
  const c=$('cover'),s=state
  c.dataset.screen=name
  c.className=dialog?'open':''
+ if(name==='selectDay'){
+  c.innerHTML='<section class="paper chapter picker" role="dialog" aria-label="主线选关">'+dayPicker(s)+'</section>'
+  return
+ }
  if(name==='activities'){
   c.innerHTML='<section class="paper chapter newcomer activities" role="dialog" aria-modal="true" aria-label="每日任务和限时活动">'+visitPage()+'</section>'
   return
@@ -7377,8 +7519,9 @@ function panel(name){
   return
  }
  if(Object.hasOwn(postScreens,name)){
-  c.innerHTML='<section class="paper chapter mail'+(name==='showCard'?' printCard':'')+'" role="dialog" aria-modal="true" aria-label="'+({showCard:'分享战绩',invite:'邀请好友',redeem:'好友口令',received:'收到邀请'})[name]+'">'+postScreens[name]()+'</section>'
+  c.innerHTML='<section class="paper chapter mail'+(name==='showCard'?' printCard':'')+'" role="dialog" aria-modal="true" aria-label="'+({profile:'我的名片',showCard:'分享战绩',invite:'邀请好友',redeem:'好友口令',received:'收到邀请'})[name]+'">'+postScreens[name]()+'</section>'
   if(name==='showCard')renderCard(card)
+  if(name==='invite'&&inviteDraft!==null){$('hostName').value=inviteDraft;inviteDraft=null}
   return
  }
  if(name==='entrance'){
@@ -7416,7 +7559,7 @@ function panel(name){
   style='chapter adventure'
   h=name==='wave'?wavePage(s):name==='treasures'?treasures(s):storyWall(s,name==='finale')
  }else if(name==='pause'){
-  h=`<h2>歇一歇</h2><p class="ledger">第 ${s.day} 天　·　已上菜 ${s.served} 份　·　${s.replay?'模拟收入':'本日收入'} ${s.profit} 金币</p><p>今日心愿　·　${goalText(s)} ${s.wish?'✓':''}<br>${wishStatus(s)!==goalText(s)?wishStatus(s):''}</p><p>炉火和客人都在等你。12 秒内接连上菜能多赚小费。<br>点茶壶延长客人的等待时间，每 ${s.shop[5]?12:20} 秒可再添一次茶。</p><p>${persisted?'已自动保存。重新打开可接着做这一单。':'当前浏览器无法存档，关闭后本次进度会丢失。'}</p><div class="actions pauseBtns">${button('sound','声音设置')}${button('full',document.fullscreenElement?'退出全屏':'全屏')}${s.replay?button('leaveReplay','退出补星'):button('passport','成长手账')}${button('resume','继续营业',true)}</div>`
+  h=`<h2>歇一歇</h2><p class="ledger">第 ${s.day} 天　·　已上菜 ${s.served} 份　·　${s.replay?'模拟收入':'本日收入'} ${s.profit} 金币</p><p>今日心愿　·　${goalText(s)} ${s.wish?'✓':''}<br>${wishStatus(s)!==goalText(s)?wishStatus(s):''}</p><p>炉火和客人都在等你。17 秒内接连上菜能多赚小费。<br>点茶壶延长客人的等待时间，每 ${s.shop[5]?12:20} 秒可再添一次茶。</p><p>${persisted?'已自动保存。重新打开可接着做这一单。':'当前浏览器无法存档，关闭后本次进度会丢失。'}</p><div class="actions pauseBtns">${button('sound','声音设置')}${button('full',document.fullscreenElement?'退出全屏':'全屏')}${s.replay?button('leaveReplay','退出补星'):button('passport','成长手账')}${button('resume','继续营业',true)}</div>`
  }else if(['morning','end','fail','diary','letter'].includes(name)){
   style='chapter '+(name==='diary'?'diary':'')
   h=name==='morning'?morning(s):name==='diary'?journal(s):name==='letter'?letterPage(s):report(s)
@@ -7444,7 +7587,7 @@ function command(key){
  if(key==='home'||key==='resume'){panel(homePanel());return}
  if(key==='retry'){restartDay();return}
  if(key==='rescue'){refill();return}
- if(key==='leaveReplay'){leaveReplay();panel('diary');return}
+ if(key==='leaveReplay'){leaveReplay();panel(replayFrom);return}
  if(key.startsWith('again')){replayDay(Number(key.slice(5)));return}
  if(['equipment','decor','special'].includes(key))panel(key)
  if(key.startsWith('show')){
@@ -7492,7 +7635,7 @@ function locate(x,y){
 }
 function anchorPoint(x,y){
  if(!layout?.fluid)return {x,y}
- const id=y<230?'v'+Math.round((x-218)/415):y<400?'note':x===640?'tea':'w'+Number(x>640)
+ const id=y<230?'v'+Math.round((x-218)/415):y<400?'note':x===640?'tea':'w'+(state.pans.length===3?Math.round((x-200)/390):Number(x>640))
  const b=$(id),r=b?.getBoundingClientRect()
  if(!r||!r.width)return {x:layout.w/2,y:layout.h*.4}
  const pt=locate(r.x+r.width/2,r.y+r.height*(id==='tea'? .08:.49))
@@ -7624,6 +7767,8 @@ $('game').addEventListener('click',e=>{
 })
 window.addEventListener('keydown',e=>{
  if(e.isTrusted&&!isMuteControl(e.target)&&(e.key===' '||e.key==='Enter'))wakeAudio()
+ if(dialog==='profile'&&e.target.id==='chefNick'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();postCommand('keepName');return}
+ if(e.key==='Escape'&&dialog==='selectDay'){panel(selectFrom);return}
  if(e.key==='Escape'&&dialog==='postcards'){modeActions('postcardBack');return}
  if(e.key==='Escape'&&dialog==='activities'){welcomeCommand('visitBack');return}
  if(e.key==='Escape'&&(dialog==='stampBook'||dialog==='trial')){welcomeCommand(dialog==='trial'?'trialBack':'stampBack');return}
