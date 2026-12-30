@@ -2168,6 +2168,115 @@ body{position:fixed;inset:0}
  .dirOption{min-height:78px;gap:2px;font-size:16px}
  .dirOption svg{width:37px;height:37px}
 }
+/* The drink and snack counter shares the kitchen's hint strip. */
+#game #note #teaStand{display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;padding:0 .55em 1px 4px;color:#fff9db;background:linear-gradient(#368775,#226557);border:2px solid #ffdc8f;box-shadow:inset 0 -3px #184638}
+#teaStand svg{width:1.8em;height:1.8em}
+#teaStand i,.sideTicket i,.teaPick i{position:absolute;right:-5px;top:-5px;display:grid;place-items:center;font-style:normal;width:1.46em;height:1.46em;background:#c94a21;border:1px solid #fff4be;color:white;border-radius:50%;font-size:.8em;line-height:1}
+#game .sideTicket{left:4px;bottom:3px;background:#fff7d2;box-shadow:0 2px #6733217a;border:2px solid #8e4c26;border-radius:50%;width:56px;height:56px;z-index:1;pointer-events:none}
+#game .sideTicket.packed,.sideTicket i,.teaPick i{background:#21765b;border-color:#ffe6a1}
+#game.fluid .sideTicket{width:clamp(26px,calc(2.16 * var(--label)),44px);height:clamp(26px,calc(2.16 * var(--label)),44px);font-size:var(--small);left:1px;bottom:2px}
+#game.fluid:not(.sideBySide) .visitor:is(.vip,:has(.vipLabel)) .sideTicket{bottom:calc(var(--tiny) + 10px)}
+#game.fluid #note #teaStand{padding:0 .5em 1px 2px;font-size:var(--small);border-width:1px}
+#game.fluid #note #teaStand i{font-size:11px;top:-3px}
+#game #cover.open[data-screen="teaStand"]{padding:10px 9px 16px}
+#game #cover.open .paper.teaPaper{width:min(100%,650px);padding:19px 22px 21px;line-height:1.3;font-size:19px;text-align:center}
+.teaPaper header,.teaPicks,.teaPick,.teaPrep strong,.teaWork{display:flex;align-items:center;gap:10px}
+#game #cover.open .paper.teaPaper h2{font-size:1.55em;letter-spacing:1px;margin:0 auto 0 0;white-space:nowrap}
+.teaPaper header button,.teaPick{border:2px solid #844420;background:linear-gradient(#fffdfa,#ffe5ac);box-shadow:0 3px #8f4624,inset 0 -3px #ebb672;border-radius:14px;min-height:43px;padding:4px 12px;color:#703b21;font-size:.9em;white-space:nowrap}
+.teaPaper header button:last-child{background:linear-gradient(#418e79,#23624f);box-shadow:0 3px #21483a;border-color:#174a40;color:#fff9de}
+.teaPicks{margin:14px 0;align-items:stretch}
+.teaPick{flex:1;min-width:0;gap:6px;justify-content:center;padding:5px 2px 7px;font-size:1em}
+.teaPick svg{width:2.7em;height:2.7em}
+.teaPick span{display:grid;text-align:left;gap:2px}
+.teaPick small{font-size:.78em;color:#8f5329}
+.teaPick[aria-pressed=true]{background:linear-gradient(#f6fbd3,#c6e6b1);border-color:#29694e;box-shadow:0 3px #245a40,inset 0 -3px #98c691;color:#18543d}
+.teaPick[aria-pressed=true] small{color:#356644}
+.teaWork{gap:18px;background:#ffedc4;border:2px solid #d8995a;padding:15px 18px 17px;border-radius:20px;box-shadow:inset 0 3px 6px #b7762824}
+.teaHero{position:relative;display:grid;place-items:center;width:33%;max-width:182px;aspect-ratio:1;background:radial-gradient(ellipse at center,#fff9d7 46%,#ffdc8c 48%,#fff5d1 62%,transparent 63%)}
+.teaHero svg{width:94%;height:94%;filter:drop-shadow(0 4px 1px #9a552126)}
+.teaHero em{position:absolute;bottom:0;right:0;transform:rotate(-9deg);color:#fff9e0;background:#be4928;border:2px solid #fff3c2;padding:1px 9px 3px;border-radius:20px;font-style:normal}
+.teaHero.sizzle svg{animation:griddle .44s ease infinite alternate}
+@keyframes griddle{to{transform:translateY(-4%) rotate(-3deg)}}
+.teaPrep{flex:1;min-width:0;display:grid;gap:10px;text-align:left}
+.teaPrep strong{font-size:1.32em;justify-content:space-between;color:#693419;white-space:nowrap}
+.teaPrep strong span{color:#a24320;font-size:.75em}
+.teaTip,.teaBill,.teaPaper footer,.teaEmpty{font-size:.87em;color:#864722}
+.teaBill{color:#23604c;background:#e2edbd;text-align:center;border-radius:10px;padding:7px}
+.teaPaper footer,.teaEmpty{margin-top:14px}
+#game #cover.open .teaPrep .action{min-height:48px;min-width:0;margin:0;font-size:1.05em;padding:6px 8px 8px}
+#teaGauge{position:relative;height:22px;border:2px solid #793e23;border-radius:20px;background:#603622;margin:5px 3px 7px}
+#teaGauge i,#teaGauge b,#teaGauge span{position:absolute;inset:0 auto 0 0;pointer-events:none}
+#teaGauge i{width:0;background:#42ac97;border-radius:16px 0 0 16px}
+#teaGauge.heat i{background:#e36a36}
+#teaGauge b{left:57%;width:20%;background:repeating-linear-gradient(120deg,#ffc338 0 7px,#ffe379 7px 13px);border-inline:2px solid #fffbb9}
+#teaGauge span{width:10px;top:-7px;bottom:-7px;border-radius:5px;transform:translateX(-50%);border:2px solid #73361b;background:white;box-shadow:0 1px 4px #482510a6}
+#teaGauge.sweet{box-shadow:0 0 0 4px #ffbc3491}
+#teaGauge.sweet span{background:#fffcae;border-color:#256244}
+.teaShelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5em;margin-top:.85em}
+.teaShelf>div{display:grid;justify-items:center;border:2px solid #d9a770;background:#fff3cf;color:#743e1d;border-radius:15px;padding:6px 0}
+.teaShelf svg{width:100%;height:4.7em}
+.teaShelf small{color:#287059;font-size:.76em}
+.teaShelf .locked{background:#eee1cc;color:#775645;border-color:#c9b394}
+.teaShelf .locked svg{filter:saturate(.35);opacity:.78}
+.teaShelf .locked small{color:#875338}
+@media(max-width:630px),(max-height:430px){
+ #game #cover.open .paper.teaPaper{font-size:16px;padding:13px 14px 16px}
+ .teaWork{gap:11px;padding:10px 12px 12px}
+ .teaPicks,.teaPaper header{gap:7px}
+ .teaPick svg{width:2.25em;height:2.25em}
+ .teaPrep{gap:6px}
+ .teaPaper footer,.teaEmpty{margin-top:10px}
+}
+@media(max-width:510px){
+ #game #cover.open .paper.teaPaper{width:min(100%,420px)}
+ .teaPaper header button{font-size:14px;padding:3px 8px}
+ #game #cover.open .paper.teaPaper h2{font-size:22px}
+ .teaPicks{margin:12px 0}
+ .teaPick{font-size:15px;gap:3px}
+ .teaPick svg{width:2.1em;height:2.1em}
+ .teaWork{display:grid;justify-items:center;gap:4px}
+ .teaHero{width:clamp(86px,22vh,151px)}
+ .teaPrep{width:100%;gap:8px}
+ .teaShelf{grid-template-columns:repeat(2,minmax(0,1fr));font-size:15px}
+ .teaShelf svg{height:clamp(45px,8vh,72px)}
+ .teaPaper footer{font-size:13px}
+}
+@media(max-width:355px){
+ .teaPick{font-size:14px}
+ .teaPick svg{width:1.8em;height:1.8em}
+ .teaPaper header button{font-size:13px;padding-inline:5px}
+ .teaWork{padding:7px 9px 12px}
+ .teaTip,.teaPaper footer{font-size:12px}
+ #game.fluid #note #teaStand svg{display:none}
+ #game.fluid #note #teaStand{padding:0 5px}
+}
+@media(orientation:landscape) and (max-height:395px){
+ #game #cover.open[data-screen="teaStand"]{padding:5px 9px 10px}
+ #game #cover.open .paper.teaPaper{font-size:15px;padding:10px 14px 12px}
+ .teaPaper header button{min-height:36px}
+ .teaPicks{margin:8px 0}
+ .teaPick{padding:3px 2px 4px}
+ .teaWork{display:flex;padding:6px 14px 10px;gap:14px}
+ .teaHero{width:min(24%,36vh)}
+ .teaPrep{gap:4px}
+ #teaGauge{height:18px}
+ #game #cover.open .teaPrep .action{min-height:39px;font-size:16px;padding:3px 8px 5px}
+ .teaShelf{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:9px}
+ .teaShelf svg{height:min(4.7em,16vh)}
+ .teaShelf>div{padding:2px 0}
+ .teaPaper footer,.teaEmpty{margin-top:7px;font-size:12px}
+}
+
+@media(orientation:portrait) and (max-height:640px){
+ .teaShelf{gap:5px;margin-top:9px}
+ .teaShelf>div{padding:3px 0}
+ .teaShelf svg{height:min(42px,7vh)}
+ .teaHero{width:min(95px,17vh)}
+}
+@media(orientation:landscape) and (max-height:345px){
+ .teaShelf svg{height:14vh}
+ .teaPaper .teaEmpty{margin-top:3px;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -2214,7 +2323,7 @@ body{position:fixed;inset:0}
 <div id="trinkets"></div><div id="guests"></div>
 <div id="coach" hidden><button id="targetDish"></button><div id="lastTaste"></div><div class="tasteButtons"><button id="try0" data-try="0"></button><button id="try1" data-try="1"></button><button id="try2" data-try="2"></button></div></div>
 <div id="hud"><button class="hudchip" id="duel" hidden></button><span id="sign"></span><span id="day" class="hudchip"></span><span id="quota" class="hudchip"></span><button id="journal" class="hudchip" aria-label="查看今日心愿和三十天手账"></button><span id="cash" class="hudchip"></span><button class="hudchip" id="shop" aria-label="小店管理"></button><button class="hudchip" id="book" aria-label="菜谱"></button><button id="pause" class="circleBtn" aria-label="暂停"></button></div>
-<div id="note"><button id="daySlip" hidden type="button">任务 <span id="slipScore"></span></button><span id="tipText" role="status"></span><button id="skipLesson" type="button" aria-label="跳过新手引导" hidden>跳过</button><button id="kitchenMute" type="button" aria-label="全部静音"></button></div>
+<div id="note"><button id="daySlip" hidden type="button">任务 <span id="slipScore"></span></button><span id="tipText" role="status"></span><button id="skipLesson" type="button" aria-label="跳过新手引导" hidden>跳过</button><button id="teaStand" type="button" hidden></button><button id="kitchenMute" type="button" aria-label="全部静音"></button></div>
 <div id="lessonHand" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" aria-hidden="true"><g stroke="#66331f" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"><path d="M19 29L6 14Q2 8 7 5Q10 3 15 8L26 19Q28 12 35 16Q40 12 45 19Q52 19 52 28L49 38L35 49L11 42Q4 39 7 33Q9 29 19 34Z" fill="#fff6d6"/><path d="M26 19l3 4 M35 16l3 5 M44 19l2 4" fill="none"/><path d="M33 47L49 35L54 42L39 54Z" fill="#e9582d"/></g></svg></div>
 <div id="bins"></div>
 <div id="stoves"></div>
@@ -3728,6 +3837,208 @@ function planDay(day,sign,relax){
   return {uid:n,recipe,kind,flavor,paired,wait:time*(relax?1.5:1)}
  })
 }
+// Teahouse menu. Guests order a single optional side with a main course.
+const teaMenu=[
+ {name:'柠檬茶',day:1,price:4,verb:'倒茶',color:'#d08a1b',liquid:'#ffbf35'},
+ {name:'鲜肉锅贴',day:1,price:5,verb:'煎制',color:'#c16a2f'},
+ {name:'酸梅汤',day:4,price:5,verb:'倒汤',color:'#af3551',liquid:'#c84964'},
+ {name:'桂花糕',day:6,price:6,verb:'蒸制',color:'#d29122'},
+ {name:'珍珠奶茶',day:9,price:6,verb:'倒奶茶',color:'#945534',liquid:'#df975d'},
+ {name:'章鱼烧',day:12,price:7,verb:'烤制',color:'#a9441b'},
+ {name:'西瓜冰',day:16,price:7,verb:'装杯',color:'#cf4643',liquid:'#fd655e'},
+ {name:'酥脆春卷',day:20,price:8,verb:'炸制',color:'#c66417'}
+]
+function sideArt(id){
+ const item=teaMenu[id],ink='#703720'
+ const rim=(d,c,w=2.5)=>path(d,c,ink,w)
+ const dot=(x,y,r,c,s=0)=>el(x,y,r,r,c,ink,s)
+ const leaf=(x,y,rot)=>g('translate('+x+' '+y+') rotate('+rot+')',rim('M0 0Q-7-16 16-19Q19-2 0 0','#70b663',1.9)+line('M0 0L11-13','#317655',1.6))
+ const wheel=(x,y)=>g('translate('+x+' '+y+')',dot(0,0,15,'#ffcf29',2)+dot(0,0,12,'#fffadc')+dot(0,0,10,'#ffe45b')+times(6,i=>g('rotate('+60*i+')',line('M0 0V10','#fffcd8',1.9))))
+ const petal=(x,y)=>g('translate('+x+' '+y+')',times(5,i=>g('rotate('+72*i+')',el(0,-3,2,3,'#ffb519','#c65316',.65)))+dot(0,0,1.5,'#a43a20'))
+ let a=el(60,99,46,7,'#aa542630')
+ if(item.liquid){
+  const foam=id===4?'#ffe0a7':'#fffbd5'
+  const stripe=id===4?'#83509c':'#378f79'
+  a+=g('rotate(15 72 31)',rect(68,3,9,60,3,stripe,ink,2)+line('M71 7V42','#ffffff93',2))
+  a+=rim('M30 29Q30 23 60 23T90 29L83 92Q82 101 60 101T37 92Z','#ebfbf4',3)
+  a+=path('M33 31L39 92Q40 99 61 98T81 92L87 31Z','#c3e1dc')
+  a+='<g style="transform-origin:60px 96px;transform:scaleY(var(--pour,1))">'+
+   path('M34 39L40 91Q40 96 60 96T80 91L86 39Z',item.liquid)+
+   path('M41 85Q59 92 80 85L80 91Q78 96 60 96T40 91Z',item.color)+el(60,39,26,6,foam)+
+   el(60,40,24,4,item.liquid)+
+   (id===4?times(12,i=>dot(45+i%4*10+(i%3-1)*1.9,88-9*Math.floor(i/4)+(i%2)*1.4,4,'#5e342b',1)):times(4,i=>g('translate('+(46+i%2*21)+' '+(45+15*Math.floor(i/2))+') rotate('+(i%2?16:-16)+')',rect(-5,-5,13,12,3,'#ffffff69','#ffffdbaa',1.5))))+
+   (id===0?g('translate(61 75) scale(.78)',wheel(0,0)):id===6?times(6,i=>el(52+i%3*10,69+11*Math.floor(i/3)+i%2*3,1.6,3,ink)):'')+'</g>'
+  a+=line('M39 40L43 72M44 78L45 83','#fffde4cc',4)+line('M82 47L79 77','#fff9cd6e',2)+rect(27,25,66,8,4,'#fff6dc',ink,2.5)
+  if(id===0)a+=leaf(35,22,25)+wheel(34,26)
+  if(id===2)a+=leaf(30,30,-14)+dot(29,31,10,'#812640',2)+dot(32,26,3,'#ffb5ae')+dot(43,34,8,'#a12742',2)+petal(45,24)
+  if(id===4)a+=rim('M27 26Q30 9 47 15Q54 4 66 14Q82 13 91 26Z','#fff2ce')+dot(56,16,3,'#b76c38')+dot(45,21,2,'#b76c38')+leaf(40,20,-48)
+  if(id===6)a+=g('translate(33 23) rotate(-25)',rim('M0-20L23 9Q0 28-23 9Z','#77be5f')+path('M0-15L18 7Q0 20-18 7Z','#ff6961','#fff3cb',2)+dot(-6,4,1.7,ink)+dot(5,4,1.7,ink)+dot(0,-4,1.7,ink))
+ }else{
+  a+=el(60,79,54,19,'#67a599',ink,3)+el(60,73,56,21,'#fffbed',ink,3)+el(60,73,48,15,'#fff3cd','#4c9e91',2)
+  a+=path('M15 69Q21 48 37 52Q47 39 66 52Q92 42 103 72Q77 90 15 69','#7baf55','#498446',2)
+  if(id===1)a+=times(3,i=>g(['translate(19 53) rotate(-18)','translate(61 41) rotate(18)','translate(35 66) rotate(6)'][i],
+   rim('M0 5Q12-17 23-15Q41-17 54 6Q50 19 29 19Q6 19 0 5','#fff0b3')+
+   path('M3 6Q29 17 51 6Q45 19 26 17Q9 17 3 6','#da7726')+
+   line('M3 4Q9-8 16-8L15-12L25-10L24-15L33-11L33-13L44-6L44-4L51 3M17-7L13 0M26-9L25 0M35-8L39 0','#b06531',2.2)+line('M12 6Q21 10 34 8','#fffceb',2.5)))
+  if(id===3)a+=times(3,i=>g(['translate(60 34)','translate(37 60)','translate(79 64)'][i],
+   rim('M-23-6L0-17L23-7V13L0 24L-23 14Z','#f5c366')+path('M0 4L23-7V13L0 24Z','#e89b37')+
+   rim('M-23-6L0-17L23-7L0 5Z','#fff2bb',2)+path('M-22 4L0 14L22 3V8L0 19L-22 9Z','#fff5ce')+petal(-4,-6)+petal(6,-8)))
+  if(id===5)a+=times(5,i=>g('translate('+[43,76,27,60,93][i]+' '+[40,41,64,68,64][i]+')',
+   dot(0,0,18,'#eb9039',2.4)+path('M-17 0Q-17-17 0-17T17 0Q9 14 0 6Q-8 11-17 0','#9e441d')+
+   line('M-13-5L9-12L-10 3L15-5','#fff7ca',3)+line('M-8-9L-5-6M7-2L3 1','#78c960',2.8)))
+  if(id===7)a+=times(3,i=>g(['translate(20 49) rotate(-17)','translate(42 41) rotate(14)','translate(22 64) rotate(7)'][i],
+   rect(0,0,73,21,7,'#ffc354',ink,2.5)+path('M2 11L47 16L67 6L64 20H8Q2 19 2 11','#e38427')+
+   line('M18 1L43 15L61 1M9 4L11 16M64 3L64 17','#ba6328',2)+line('M16 5L35 9','#ffe69c',3)))
+  a+=leaf(19,79,-72)+leaf(16,80,1)
+ }
+ return svg('120 110',a)
+}
+
+const teaPictures=teaMenu.map((_,i)=>sideArt(i))
+const teaDay=s=>s.mode?30:s.day
+const hasTeaStand=s=>!drill(s)&&!s.rescue&&!s.legacyFailed&&!s.ended&&!s.intermission
+// Every group of three has a drink, a snack and a plain order. Keep the choice stable when guests change seats.
+function sideFor(s,o){
+ if(!hasTeaStand(s)||o?.status!=='wait'||o.uid%3===2)return -1
+ const day=teaDay(s),round=Math.floor(o.uid/3)+(s.mode?s.node||0:0)
+ let newest=o.uid%3
+ while(teaMenu[newest+2]?.day<=day)newest+=2
+ const count=1+Math.floor(newest/2)
+ return newest-2*((round+day-teaMenu[newest].day)%count)
+}
+// A waiting customer's subtotal covers their side. Only the completed meal goes on the bill.
+function sidePrice(o,id){
+ const price=teaMenu[id]?.price
+ return price&&(o.value===price||o.value===price+3)?o.value:0
+}
+function sideIncome(s){
+ if(!s.ended||drill(s)||!s.sales||(s.arrived<s.target&&!s.rescue))return 0
+ const meals=s.plan.filter(o=>!s.missed.includes(o.uid))
+ if(meals.length!==s.served-(s.refilled||0))return 0
+ return Math.max(0,s.sales-meals.reduce((n,o)=>n+dishes[o.recipe].price,0))
+}
+function sideOrders(s){
+ const orders=[]
+ s.orders.forEach((o,seat)=>{
+  const id=sideFor(s,o)
+  if(id>=0)orders.push({o,seat,id,item:teaMenu[id],price:sidePrice(o,id)})
+ })
+ return orders
+}
+function serveSide(s,uid,id,perfect){
+ const order=sideOrders(s).find(t=>t.o.uid===uid&&t.id===id)
+ if(!order||order.price||s.opening||s.paid)return
+ const {o,item}=order
+ const patience=Math.min(item.liquid?6:3,Math.max(0,o.wait-o.life))
+ o.life+=patience
+ o.value=item.price+(perfect?3:0)
+ return {uid,perfect,patience:Math.floor(patience)}
+}
+function sideTicket(o,id){
+ if(id<0)return ''
+ const ready=sidePrice(o,id)
+ return '<span class="sideTicket'+(ready?' packed':'')+'" aria-hidden="true">'+teaPictures[id]+(ready?'<i>✓</i>':'')+'</span>'
+}
+function showStand(s){
+ const btn=$('teaStand')
+ btn.hidden=!hasTeaStand(s)
+ if(btn.hidden)return
+ const list=sideOrders(s),left=list.filter(t=>!t.price)
+ const count=left.length,icon=(left[0]||list[0])?.id??0
+ refresh(btn,icon+':'+count,()=>teaPictures[icon]+'<span>茶点</span>'+(count?'<i>'+count+'</i>':''))
+ btn.setAttribute('aria-label','饮料和小吃，'+count+' 份可做')
+}
+function counterRange(uid,id){
+ const start=(teaMenu[id].liquid?57:39)+(uid+id*2)%4*5
+ const width=(matchMedia('(prefers-reduced-motion:reduce)').matches||state.relax)?26:20
+ return 'left:'+start+'%;width:'+width+'%'
+}
+let counterUid=-1,counterBook=false,counterGame=null,counterResult=null
+function showTeaStand(){
+ if(!hasTeaStand(state))return
+ counterBook=false;counterResult=null;counterUid=-1
+ soundFx('page');panel('teaStand')
+}
+function sideMenu(s){
+ const day=teaDay(s),list=sideOrders(s)
+ const current=list.find(t=>t.o.uid===counterUid)||list.find(t=>!t.price)||list[0]
+ counterUid=current?.o.uid??-1
+ const book=current?'<button data-command="tea-book">'+(counterBook?'看加单':'图鉴 '+teaMenu.filter(t=>day>=t.day).length+'/8')+'</button>':''
+ const head='<header><h2>茶点铺</h2>'+book+'<button data-command="tea-back">回厨房</button></header>'
+ const wrap=body=>'<section class="paper teaPaper" role="dialog" aria-label="饮料和小吃" aria-modal="true">'+head+body+'</section>'
+ if(counterBook||!current)return wrap((!current?'<div class="teaEmpty">这桌没有加单，先招呼客人吧</div>':'')+
+  '<div class="teaShelf">'+teaMenu.map((t,i)=>'<div class="'+(day<t.day?'locked':'')+'">'+teaPictures[i]+'<b>'+t.name+'</b><small>'+(day<t.day?'第 '+t.day+' 天':(t.liquid?'饮料':'小吃')+' · '+t.price+' 金币')+'</small></div>').join('')+'</div>'+
+  '<footer>加单可选 · 饮料补 6 秒耐心，小吃补 3 秒</footer>')
+ const {item,id,price,o}=current
+ const picks=list.map(t=>'<button class="teaPick" data-command="tea-seat-'+t.o.uid+'" aria-pressed="'+(t.o===o)+'">'+teaPictures[t.id]+
+  '<span><small>'+(t.seat+1)+' 号 · '+names[t.o.kind]+'</small><b>'+t.item.name+'</b></span>'+(t.price?'<i>✓</i>':'')+'</button>').join('')
+ const perfect=price===item.price+3,drink=!!item.liquid
+ const tip=drink?'水位进入金色区时点停':'指针进入金色区时出锅'
+ const extra=counterResult?.uid===o.uid&&counterResult.patience?'，耐心 +'+counterResult.patience+' 秒':''
+ const done=(perfect?'刚刚好':'已送到')+extra
+ const next=list.find(t=>!t.price)
+ return wrap('<div class="teaPicks">'+picks+'</div>'+
+  '<div class="teaWork"><div class="teaHero">'+teaPictures[id]+(price?'<em>'+(perfect?'完美':'已送')+'</em>':'')+'</div>'+
+  '<div class="teaPrep"><strong>'+item.name+'<span>＋'+(price||item.price)+' 金币</span></strong>'+
+  '<span class="teaTip" role="status">'+(price?done:tip+'，多赚 3 金币')+'</span>'+
+  (price?'<div class="teaBill">随'+(o.hidden?'主菜':dishes[o.recipe].name)+'一起结账</div>':
+   '<div id="teaGauge" class="'+(drink?'liquid':'heat')+'"><i></i><b style="'+counterRange(o.uid,id)+'"></b><span></span></div>')+
+  (price?button(next?'tea-seat-'+next.o.uid:'tea-back',next?'做下一份':'回去上菜',true):button('tea-start','开始'+item.verb,true))+
+  '</div></div><footer>'+(price?'茶点已送出，记得给客人上主菜':'厨房暂停 · '+(drink?'饮料补 6 秒':'小吃补 3 秒')+'耐心 · 随主菜收款')+'</footer>')
+}
+function resetCounter(){
+ if(counterGame)cancelAnimationFrame(counterGame.frame)
+ counterGame=null
+}
+function startCounter(){
+ const t=sideOrders(state).find(t=>t.o.uid===counterUid&&!t.price)
+ if(!t||counterGame||counterBook)return
+ const drink=!!t.item.liquid
+ const gauge=$('teaGauge'),marker=gauge.querySelector('span'),fill=gauge.querySelector('i')
+ const zone=gauge.querySelector('b'),hero=document.querySelector('.teaHero')
+ let lastFrame=performance.now(),elapsed=0
+ const rate=(drink?2260:1580)+(state.relax?450:0)
+ const slow=matchMedia('(prefers-reduced-motion:reduce)').matches
+ const btn=document.querySelector('[data-command="tea-start"]')
+ const low=parseFloat(zone.style.left),high=low+parseFloat(zone.style.width)
+ btn.dataset.command='tea-stop';btn.textContent=drink?'停！装杯':'出锅！'
+ document.querySelectorAll('.teaPick').forEach(b=>b.disabled=true)
+ if(!drink)hero.classList.add('sizzle')
+ soundFx(drink?'tea':'add')
+ const game=counterGame={uid:counterUid,id:t.id,frame:0,perfect:false}
+ function advance(now){
+  if(game!==counterGame||dialog!=='teaStand')return
+  // Do not skip the target window when a browser throttles animation frames.
+  elapsed+=Math.min(70,Math.max(0,now-lastFrame))/(slow?rate*1.4:rate)
+  lastFrame=now
+  const pos=drink?Math.min(1,elapsed):1-Math.abs(1-elapsed%2)
+  game.perfect=pos*100>=low&&pos*100<=high
+  marker.style.left=pos*100+'%';fill.style.width=marker.style.left
+  if(drink)hero.style.setProperty('--pour',Math.max(.04,pos))
+  gauge.classList.toggle('sweet',game.perfect)
+  if(drink&&elapsed>=1){finishCounter();return}
+  game.frame=requestAnimationFrame(advance)
+ }
+ advance(lastFrame)
+}
+function finishCounter(){
+ if(!counterGame||dialog!=='teaStand')return
+ const {uid,id,perfect}=counterGame
+ resetCounter()
+ counterResult=serveSide(state,uid,id,perfect)
+ if(counterResult){save();soundFx(perfect?'star':teaMenu[id].liquid?'tea':'plate')}
+ panel('teaStand')
+}
+function teaCommand(key){
+ if(dialog!=='teaStand')return false
+ if(key==='tea-back'){panel('');soundFx('page')}
+ else if(key==='tea-book'){counterBook=!counterBook;panel('teaStand');soundFx('page')}
+ else if(key.startsWith('tea-seat-')&&!counterGame){counterUid=Number(key.slice(9));panel('teaStand');soundFx('tick')}
+ else if(key==='tea-start')startCounter()
+ else if(key==='tea-stop')finishCounter()
+ return true
+}
+
 function newGuest(s){
  const o=(s.rescue?s.refills:s.plan)[s.arrived++]
  return {...o,life:o.wait,status:'wait',elapsed:0,tea:false,hidden:planReply(s,o)}
@@ -3850,21 +4161,28 @@ function change(s,action){
    if(s.mode==='rush')s.lastServe=rushSeconds-s.left
   }else if(s.day===1&&portion.seasoned||s.day===3&&o.recipe===10&&q.perfect||
     s.day===4&&s.duoServed===2||s.day===5&&o.kind===6&&bonus||s.day===6&&s.chain>=3)s.wish=true
+  const side=sidePrice(o,sideFor(s,o))
   const tablePay=trackMeal(s,o,q,portion.flavor,bonus)
+  if(!drill(s)){
+   // Older free-play saves tracked profit but left food sales at zero.
+   if(s.mode&&s.served&&!s.sales){
+    s.sales=s.plan.slice(0,s.arrived).reduce((n,a)=>n+(s.missed.includes(a.uid)||s.orders.some(b=>b?.uid===a.uid&&b.status==='wait')?0:dishes[a.recipe].price),0)
+   }
+   s.sales+=dishes[q.recipe].price+side
+  }
   if(!s.mode){
-   s.sales+=dishes[q.recipe].price
    s.heatPay+=q.perfect?4:0
    s.tossPay+=q.turn&&!q.tipPaid?tossTip(s):0
    s.comboPay+=Math.min(s.chain-1,5)*2
   }
   const extra=specialPay(s,o,q)
   if(extra)s.extra+=extra
-  const value=drill(s)?0:tablePay+extra+dishes[q.recipe].price+(q.perfect?4:0)+(q.turn&&!q.tipPaid?tossTip(s):0)+Math.min(s.chain-1,5)*2+bonus
+  const value=drill(s)?0:side+tablePay+extra+dishes[q.recipe].price+(q.perfect?4:0)+(q.turn&&!q.tipPaid?tossTip(s):0)+Math.min(s.chain-1,5)*2+bonus
   q.tipPaid=true
   s.profit+=value
   if(s.mode)serviceDetails(s,o,q,portion,i)
   finish(o,true);o.value=value;o.bonus=bonus
-  pop(218+415*j,159,s.mode==='rush'?(bonus?'心愿达成！':'上菜 ＋1'):s.replay||s.review?'送到啦':(tablePay?'同桌合计 ':bonus?'合计  ':q.perfect?'好火候  ':'')+'+'+value)
+  pop(218+415*j,159,s.mode==='rush'?(bonus?'心愿达成！':'上菜 ＋1'):s.replay||s.review?'送到啦':(side?'含茶点 ':tablePay?'同桌合计 ':bonus?'合计  ':q.perfect?'好火候  ':'')+'+'+value)
   events.push({type:'serve',chain:s.chain,hot:q.perfect,turn:q.turn,tea:o.tea})
   if(q.parts){
    q.parts[q.pick]=null
@@ -5885,6 +6203,7 @@ function fit(){
  }
  if(fluid)fitHint();else{$('tipText').style.fontSize='';delete $('tipText').dataset.measure}
  if(focusButton)pointLesson()
+ if(counterGame&&old&&(old.vertical!==vertical||old.turn!==turn))panel('teaStand')
  if(dialog==='direction')showDirection()
  if(old&&(old.vertical!==vertical||old.turn!==turn)&&state.play&&!dialog&&!state.ended){
   save();panel('pause')
@@ -5892,7 +6211,7 @@ function fit(){
 }
 function fitHint(){
  if(!layout?.fluid)return
- const note=$('tipText'),key=[layout.w,layout.h,note.textContent,$('skipLesson').hidden,$('daySlip').hidden].join(':')
+ const note=$('tipText'),key=[layout.w,layout.h,note.textContent,$('skipLesson').hidden,$('daySlip').hidden,$('teaStand').hidden].join(':')
  if(note.dataset.measure===key)return
  note.dataset.measure=key
  note.style.fontSize=''
@@ -6109,14 +6428,15 @@ function visitor(s,i){
  if(!o)return
  const d=dishes[o.recipe],wait=o.status==='wait',hurry=wait&&o.life/o.wait<.28
  const mood=wait?(hurry?'hurry':'wait'):o.status==='happy'?'happy':'hurry'
+ const side=sideFor(s,o),packed=sidePrice(o,side)
  const vip=wait&&!s.rescue&&specials[o.kind]
  const served=s.pans[s.plate],link=wait?(s.day===5&&o.uid===3&&!s.rescue?'急单 · 赶时间':linkedLabel(s,o)):''
  const match=wait&&served?.recipe===o.recipe&&(served.parts?served.parts.some(a=>a?.uid===o.uid&&a.flavor===o.flavor):served.flavor===o.flavor)
  b.className='visitor '+o.status+(hurry?' needy':'')+(match?' target':'')+(vip?' vip':'')
- b.setAttribute('aria-label',wait?`${vip?vip.name:'客人'}点了${d.name}，加${flavors[o.flavor].name}`:'客人离席')
- refresh(b,[o.uid,o.kind,o.recipe,o.flavor,o.status,mood,o.bonus,link,o.hidden,s.mode,s.eventId].join(':'),()=>{
+ b.setAttribute('aria-label',wait?`${vip?vip.name:'客人'}点了${d.name}，加${flavors[o.flavor].name}${side<0?'':'，'+teaMenu[side].name+(packed?'已送':'可加单')}`:'客人离席')
+ refresh(b,[o.uid,o.kind,o.recipe,o.flavor,o.status,mood,o.bonus,link,o.hidden,s.mode,s.eventId,side,packed].join(':'),()=>{
   b.style.setProperty('--vip',vip?.color||brown)
-  return `<span class="diner">${diner(o.kind,mood)}</span>${vip?'<span class="vipLabel"></span>':link?'<span class="vipLabel linked">'+link+'</span>':''}<span class="order">${wait?o.hidden?`<b class="usual">老样子</b><span class="usualFish">${picture(d.id,true)}</span><span class="reveal">点我看口味</span><span class="patience"><i></i></span>`:`<b>${d.name}</b><span class="dish">${picture(d.id,true)}</span><span class="recipe">${d.pair.map(k=>labels[k]).join(' + ')}</span>${tag(o.flavor,'加'+flavors[o.flavor].name)}<span class="patience"><i></i></span>`:o.status==='happy'?o.bonus?s.mode==='rush'?'心愿达成！':'小费 +'+o.bonus:'好吃！':'先走啦'}</span>`
+  return `${sideTicket(o,side)}<span class="diner">${diner(o.kind,mood)}</span>${vip?'<span class="vipLabel"></span>':link?'<span class="vipLabel linked">'+link+'</span>':''}<span class="order">${wait?o.hidden?`<b class="usual">老样子</b><span class="usualFish">${picture(d.id,true)}</span><span class="reveal">点我看口味</span><span class="patience"><i></i></span>`:`<b>${d.name}</b><span class="dish">${picture(d.id,true)}</span><span class="recipe">${d.pair.map(k=>labels[k]).join(' + ')}</span>${tag(o.flavor,'加'+flavors[o.flavor].name)}<span class="patience"><i></i></span>`:o.status==='happy'?o.bonus?s.mode==='rush'?'心愿达成！':'小费 +'+o.bonus:'好吃！':'先走啦'}</span>`
  })
  if(wait){
   if(vip){
@@ -6184,6 +6504,7 @@ function hint(s){
  if(s.mode==='rush')return '剩余 '+Math.ceil(s.left)+' 秒　·　已送 '+s.served+' / '+raceCount(s.node)+' 份　·　'+modeGoal(s)+(s.wish?' ✓':'')
  if(s.pans.some(q=>q.stage==='cooking'&&!q.turn))return '点炒锅颠一下，熟得更快还能多赚 '+tossTip(s)+' 金币'
  if(s.orders.some(o=>o?.status==='wait'&&o.kind===7&&!o.tea)&&s.tea===0)return '招财猫想喝茶，点茶壶添茶就有额外小费！'
+ if(s.pans.some(q=>q.stage==='cooking')&&sideOrders(s).some(t=>!t.price))return '点「茶点」做饮料或小吃，送主菜时一起收钱'
  if(s.chain>1)return `连续上菜 ${s.chain} 次　·　${Math.ceil(s.chainTime)} 秒内再上一道，继续赚小费！`
  if(s.pans.every(q=>q.stage==='cooking'))return '多锅同炒，留意火候，熟了记得点锅装盘'
  if(s.pans.some(q=>q.stage==='plate'))return '菜已装盘，点盘子端给客人'
@@ -6206,6 +6527,7 @@ function render(){
  $('tea').disabled=s.mode==='practice'?s.pans.every(q=>q.stage==='empty'):!s.play||s.tea>0||s.rescue
  $('tea').setAttribute('aria-label',s.mode==='practice'?'清空全部锅':'给所有客人添茶')
  setText($('teaLabel'),s.mode==='practice'?'清空\n三口锅':s.tea>0?'沏茶\n'+Math.ceil(s.tea)+' 秒':s.mode==='calm'?'添茶':'添茶\n＋'+teaLife(s)+'秒')
+ showStand(s)
  refreshSlip(s)
  showLesson(s)
  fitHint()
@@ -6253,7 +6575,7 @@ function dispatch(action){
  if(!before&&state.wish&&!state.rescue&&!learning)pop(640,303,state.mode==='endless'&&!state.review?'心愿达成 · 打烊加 30':'心愿完成！')
  if(action.type!=='tick')refreshSlip(state,true)
  if(learning&&!teaching(state)&&state.served===2){
-  message='学会啦！留意火候，点茶壶给客人添茶。'
+  message='学会啦！点茶点做饮料和小吃，主菜送到多赚金币。'
   expires=performance.now()+4200
  }
  render()
@@ -6329,8 +6651,9 @@ function morning(s){
  <div class="actions">${s.replay?button('leaveReplay',replayFrom==='selectDay'?'返回选关':'返回手账'):button('passport','成长手账')+button('equipment','逛小店')+(mayVisit()?button('modes','换玩法'):'')}${button('begin',s.replay?'开始补星':choice?'挂招牌开店':'开门迎客',true)}</div>`
 }
 function opens(day){
+ const newTea=teaMenu.find(t=>t.day===day+1)
  const next=dishes.find((_,i)=>i>=10&&unlockAt(i)===day+1)
- return [day+1===thirdDay?'明日解锁第三口锅':'',day%6===0&&day<=24?'新摆设上架':'',day%10===0?'节庆招牌上架':'',next?'明日新菜 · '+next.name:'',day===14?'明日解锁同桌单':'',day===30?'四种玩法与主线挑战已开放':''].filter(Boolean).join('　·　')
+ return [newTea?'明日茶点 · '+newTea.name:'',day+1===thirdDay?'明日解锁第三口锅':'',day%6===0&&day<=24?'新摆设上架':'',day%10===0?'节庆招牌上架':'',next?'明日新菜 · '+next.name:'',day===14?'明日解锁同桌单':'',day===30?'四种玩法与主线挑战已开放':''].filter(Boolean).join('　·　')
 }
 function report(s){
  const mask=grade(s).mask,passed=s.paid,arc=arcOf(s.day)
@@ -6349,8 +6672,9 @@ function report(s){
   s.replay?'原有星星全部保留。本次不重复发放营业收入。':s.rescue?'迟到的客人也吃上了！补餐不另收钱。':s.day===1&&!s.catServed?'小橘今天没吃上，托邻居带话说下次再来。':dayInfo(s).out
  const keepsakes=(s.rewards||[]).filter(v=>v!==paidJobs(s))
  const earned=passed?[...keepsakes,...(!s.replay?[opens(s.day)]:[])].filter(Boolean).join(' · '):''
+ const sides=sideIncome(s)
  const numbers=s.sales+s.heatPay+s.tossPay+s.comboPay+s.bonus+12*s.tablesMet
- const details=numbers===s.profit?`菜价 ${s.sales}　火候 ${s.heatPay}　颠锅 ${s.tossPay}　连单 ${s.comboPay}　小费 ${s.bonus}${s.day>=15?'　同桌 '+12*s.tablesMet:''}`:`好火候 ${s.perfect} 份　·　最高 ${s.maxChain} 连　·　特别小费 ${s.bonus}`
+ const details=numbers===s.profit?`菜价 ${s.sales-sides}${sides?"　茶点 "+sides:""}　火候 ${s.heatPay}　颠锅 ${s.tossPay}　连单 ${s.comboPay}　小费 ${s.bonus}${s.day>=15?'　同桌 '+12*s.tablesMet:''}`:`好火候 ${s.perfect} 份　·　最高 ${s.maxChain} 连　·　特别小费 ${s.bonus}`
  return `<div class="topline"><strong>第 ${s.day} 天　·　${dayInfo(s).title}</strong><span>${totalStars()} / 90 星　·　账上 ${s.money} 金币</span></div><h2>${title}</h2>
  <div class="breakdown">${goals.map(([title,txt],i)=>`<div class="goal ${mask&(1<<i)?'met':''}">${star(mask&(1<<i))}<b>${title}</b>${txt}</div>`).join('')}</div>
  <div class="earnings"><strong>${s.replay?'模拟 '+s.profit:passed?'合计 ＋'+jobIncome(s):'待结算 '+s.profit}</strong><span class="receipt">${details}</span></div>
@@ -6944,7 +7268,7 @@ function modeReport(s){
  const action=lesson&&completed?'freeCook':'another'
  const rewards=badge?`<button class="newGift" data-command="badges">${star(true)}获得 ${badge}　›</button>`:''
  return runHeader(s)+`<div class="side compactSide"><div class="story"><div class="portrait">${art}</div><b>${tag}</b></div>
- <div class="brief"><h2>${title}</h2><p>${summary}</p><div class="tiny">${note}</div></div></div>
+ <div class="brief"><h2>${title}</h2><p>${summary}</p><div class="tiny">${note}${sideIncome(s)?" · 茶点 "+sideIncome(s):""}</div></div></div>
  ${goalsStrip(s,true)}
  <div class="earnings"><strong>${s.review?'重温 · 不入账':drill(s)?'本次新增 '+countStars(s.newMask||0)+' 星':'本日入账 ＋'+jobIncome(s)}</strong><span>本项 ${stars(r.masks[n-1])}　·　${countRoute(m)} / 30　·　${pathStars(m)} / 90 星</span></div>
  ${jobLink(s)}
@@ -7707,6 +8031,7 @@ function welcomeCommand(key){
 }
 
 function panel(name){
+ if(dialog==='teaStand')resetCounter()
  if(hand){blockClick=true;resetHand()}
  if(dialog==='rivals'&&name!=='rivals')readAttempt++
  if(dialog==='showCard'&&card?.src){URL.revokeObjectURL(card.src);card.src='';card.png=null}
@@ -7716,6 +8041,7 @@ function panel(name){
  const c=$('cover'),s=state
  c.dataset.screen=name
  c.className=dialog?'open':''
+ if(name==='teaStand'){c.innerHTML=sideMenu(s);return}
  if(name==='direction'){c.innerHTML=directionPage();showDirection();return}
  if(name==='selectDay'){
   c.innerHTML='<section class="paper chapter picker" role="dialog" aria-label="主线选关">'+dayPicker(s)+'</section>'
@@ -7793,7 +8119,7 @@ function panel(name){
  if(name==='pause')refreshMixer()
 }
 function command(key){
- if(displayCommand(key)||audioCommand(key))return
+ if(teaCommand(key)||displayCommand(key)||audioCommand(key))return
  if(!key.startsWith('try-'))soundFx(key==='begin'||key==='welcome'?'arrive':/^(passport|diary|postcards|letter|vol-|arc-|look-|path-|badges|equipment|modes|saves|read-|stamps)/.test(key)?'page':'tick')
  if(welcomeCommand(key)||postCommand(key)||hallCommand(key)||boardCommand(key)||bookCommands(key)||campaignAction(key)||modeActions(key))return
  if(key==='begin'&&state.opening){state.opening=false;save();panel('');return}
@@ -7962,6 +8288,7 @@ $('game').addEventListener('click',e=>{
  const a=b.dataset
  if(e.isTrusted&&!audioCtx&&!isMuteControl(b))wakeAudio()
  if(dialog){if(a.command)command(a.command);return}
+ if(b.id==='teaStand'){showTeaStand();return}
  if(b.id==='kitchenMute'){audioCommand('mute');return}
  if(b.id==='daySlip'||b.id==='skipLesson'){
   soundFx('page');boardCommand(b.id==='daySlip'?'daily':'lessonSwitch');return
@@ -7984,6 +8311,7 @@ $('game').addEventListener('click',e=>{
 window.addEventListener('keydown',e=>{
  if(e.isTrusted&&!isMuteControl(e.target)&&(e.key===' '||e.key==='Enter'))wakeAudio()
  if(dialog==='profile'&&e.target.id==='chefNick'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();postCommand('keepName');return}
+ if(e.key==='Escape'&&dialog==='teaStand'){teaCommand('tea-back');return}
  if(e.key==='Escape'&&dialog==='direction'){panel(directionFrom);return}
  if(e.key==='Escape'&&dialog==='selectDay'){panel(selectFrom);return}
  if(e.key==='Escape'&&dialog==='postcards'){modeActions('postcardBack');return}
@@ -8000,6 +8328,7 @@ window.addEventListener('keydown',e=>{
  }
 })
 document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&counterGame)panel('teaStand')
  if(document.hidden){save();resetHand();if(!dialog&&state.play)panel('pause')}
 })
 window.addEventListener('pagehide',save)
