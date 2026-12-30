@@ -2293,6 +2293,26 @@ body{position:fixed;inset:0}
 .flatTea header button{min-height:35px}
 .flatTea .teaWork{padding-block:3px 6px}
 .flatTea .teaPick{min-height:39px}
+/* A stable thumb target even when the meter crosses the gold band. */
+#game.screenTools #cover.open .teaPrep .action,
+#game.screenTools #cover.open .teaPick,
+#game.screenTools #cover.open .teaPick *{touch-action:none;-webkit-touch-callout:none}
+#game.screenTools #cover.open .teaPrep .action{
+ min-height:54px;font-size:18px;transform:none;line-height:1.15
+}
+#game.screenTools #cover.open .wideTea .teaPrep .action,
+#game.screenTools #cover.open .shortTea .teaPrep .action{min-height:48px;font-size:17px}
+#game.screenTools #cover.open .lowTea .teaPrep .action{min-height:44px;font-size:16px}
+#game.screenTools #cover.open .teaPrep .action:before{content:'';position:absolute;inset:-4px 0 -6px;border-radius:14px}
+#game.screenTools #cover.open .teaPrep .action.inRange{
+ background:linear-gradient(#359869,#14654e);border-color:#184f40;color:#fffee6;
+ box-shadow:0 4px #194737,inset 0 3px #9edd99,inset 0 -4px #154e3a,0 0 0 3px #ffcf52;text-shadow:0 2px #174e39
+}
+#game #cover.open .teaPrep .action.touching{
+ transform:none;filter:brightness(1.09);box-shadow:inset 0 4px 6px #48291c5c,0 1px #71351c;
+ padding-top:8px;padding-bottom:6px
+}
+#game #cover.open .teaPrep .action.slidOff{filter:saturate(.3);transform:none}
 </style>
 </head>
 <body>
@@ -4019,6 +4039,44 @@ function sideMenu(s){
   (price?button(next?'tea-seat-'+next.o.uid:'tea-back',next?'做下一份':'回去上菜',true):button('tea-start','开始'+item.verb,true))+
   '</div></div><footer>'+(price?'茶点已送出，记得给客人上主菜':'厨房暂停 · '+(drink?'饮料补 6 秒':'小吃补 3 秒')+'耐心 · 随主菜收款')+'</footer>')
 }
+// The bottom control changes action in place. Ignore a second tap from the previous press.
+let teaQuietUntil=0
+function beginTeaTouch(h,e){
+ const b=h.origin,main=b.classList.contains('action')
+ h.teaTap=true
+ if(main&&performance.now()<teaQuietUntil){
+  h.cancelled=true
+  b.classList.remove('touching')
+  return
+ }
+ const r=b.getBoundingClientRect(),slop=main?10:3
+ h.teaBox={left:r.left-slop,right:r.right+slop,top:r.top-slop,bottom:r.bottom+slop}
+ if(b.dataset.command==='tea-stop'&&counterGame){
+  // Latch the frame the player actually saw, not a later frame at finger lift.
+  h.heldGame=counterGame
+  h.oldText=b.textContent
+  b.textContent='松手确认'
+ }
+ try{b.setPointerCapture(e.pointerId)}catch{}
+}
+function moveTeaTouch(h,e){
+ if(h.cancelled)return
+ const r=h.teaBox
+ if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)return
+ h.cancelled=true
+ h.origin.classList.remove('touching')
+ if(h.heldGame){
+  h.origin.classList.add('slidOff')
+  h.origin.textContent='已取消'
+ }
+}
+function clearTeaTouch(h){
+ blockClick=true
+ if(h.heldGame){
+  h.origin.classList.remove('slidOff')
+  h.origin.textContent=h.oldText
+ }
+}
 function resetCounter(){
  if(counterGame)cancelAnimationFrame(counterGame.frame)
  counterGame=null
@@ -4033,19 +4091,28 @@ function startCounter(){
  const rate=(drink?2260:1580)+(state.relax?450:0)
  const slow=matchMedia('(prefers-reduced-motion:reduce)').matches
  const btn=document.querySelector('[data-command="tea-start"]')
+ const mobile=$('game').classList.contains('screenTools')
  const low=parseFloat(zone.style.left),high=low+parseFloat(zone.style.width)
  btn.dataset.command='tea-stop';btn.textContent=drink?'停！装杯':'出锅！'
+ const normalText=btn.textContent
+ if(mobile)document.querySelector('.teaTip').textContent='金色区按下，松手确认，滑出取消'
  document.querySelectorAll('.teaPick').forEach(b=>b.disabled=true)
  if(!drink)hero.classList.add('sizzle')
  soundFx(drink?'tea':'add')
  const game=counterGame={uid:counterUid,id:t.id,frame:0,perfect:false,resumeAt:0}
  function advance(now){
   if(game!==counterGame||dialog!=='teaStand')return
+  if(hand?.heldGame===game){lastFrame=now;game.frame=requestAnimationFrame(advance);return}
   // Do not skip the target window when a browser throttles animation frames.
   if(!document.hidden)elapsed+=Math.min(70,Math.max(0,now-Math.max(lastFrame,game.resumeAt)))/(slow?rate*1.4:rate)
   lastFrame=now
   const pos=drink?Math.min(1,elapsed):1-Math.abs(1-elapsed%2)
-  game.perfect=pos*100>=low&&pos*100<=high
+  const inRange=pos*100>=low&&pos*100<=high
+  if(mobile&&inRange!==game.perfect){
+   btn.classList.toggle('inRange',inRange)
+   btn.textContent=inRange?(drink?'现在装杯！':'现在出锅！'):normalText
+  }
+  game.perfect=inRange
   marker.style.left=pos*100+'%';fill.style.width=marker.style.left
   if(drink)hero.style.setProperty('--pour',Math.max(.04,pos))
   gauge.classList.toggle('sweet',game.perfect)
@@ -4059,7 +4126,7 @@ function finishCounter(){
  const {uid,id,perfect}=counterGame
  resetCounter()
  counterResult=serveSide(state,uid,id,perfect)
- if(counterResult){save();soundFx(perfect?'star':teaMenu[id].liquid?'tea':'plate')}
+ if(counterResult){teaQuietUntil=performance.now()+220;save();soundFx(perfect?'star':teaMenu[id].liquid?'tea':'plate')}
  panel('teaStand')
 }
 function teaCommand(key){
@@ -8194,6 +8261,7 @@ function resetHand(){
  hand=null
  if(h){
   h.origin.classList.remove('touching')
+  if(h.teaTap)clearTeaTouch(h)
   if(h.hover)delete h.hover.dataset.drop
   if(h.origin.hasPointerCapture?.(h.pointer))h.origin.releasePointerCapture(h.pointer)
  }
@@ -8247,6 +8315,7 @@ function dropZone(e){
 function drawHand(e){
  const h=hand
  if(!h||h.pointer!==e.pointerId)return
+ if(h.teaTap){moveTeaTouch(h,e);return}
  const shift=Math.hypot(e.clientX-h.x,e.clientY-h.y)
  h.travel=Math.max(shift,h.travel)
  if(dialog||!h.icon||!h.drag&&shift<(h.touch?11:7))return
@@ -8275,6 +8344,7 @@ $('game').addEventListener('pointerdown',e=>{
   if(touch&&b.dataset.command){
    hand={menu:dialog,x:e.clientX,y:e.clientY,origin:b,pointer:e.pointerId,touch,travel:0}
    b.classList.add('touching')
+   if(dialog==='teaStand'&&(b.closest('.teaPrep')||b.classList.contains('teaPick')))beginTeaTouch(hand,e)
   }
   return
  }
@@ -8293,7 +8363,9 @@ window.addEventListener('pointerup',e=>{
  if(!h||h.pointer!==e.pointerId)return
  drawHand(e)
  if(h.menu){
-  const accept=dialog===h.menu&&h.travel<12&&h.origin.isConnected&&!h.origin.disabled
+  const valid=h.teaTap?!h.cancelled&&(!h.heldGame||h.heldGame===counterGame):h.travel<12
+  const accept=dialog===h.menu&&valid&&h.origin.isConnected&&!h.origin.disabled
+  if(accept&&h.teaTap&&h.origin.classList.contains('action'))teaQuietUntil=performance.now()+220
   resetHand();blockClick=true
   if(accept)h.origin.click()
   return
